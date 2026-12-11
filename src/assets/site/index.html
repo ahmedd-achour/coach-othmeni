@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
-:root{--t:#19e6d4;--p:#ff5fa8;--bg:#040506;--card:#0a0f10;--tx:#f2f6f6;--mu:#8ea2a5;--ln:#19e6d42e;--e:cubic-bezier(.2,.7,.2,1)}
+:root{--t:#1cdccc;--p:#da0066;--bg:#040506;--card:#0a0f10;--tx:#f2f6f6;--mu:#8ea2a5;--ln:#19e6d42e;--e:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:hidden;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--tx);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;max-width:100%;touch-action:pan-y pinch-zoom}
@@ -101,7 +101,7 @@ h1{font-size:clamp(44px,min(10.5vw,20svh),170px);letter-spacing:-.01em;margin-bo
 .plan ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:10px;color:#cfdadc;font-size:14px}.plan li::before{content:"✓";color:var(--t);margin-right:10px;font-weight:700}
 .plan li{position:relative;padding:10px 46px 10px 14px;border-left:2px solid var(--t);border-radius:0 6px 6px 0;background-image:var(--ic,none),linear-gradient(90deg,#0d1a1b,#070b0c);background-repeat:no-repeat;background-position:right 12px center,0 0;background-size:24px 24px,auto}
 .plan li.s{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2319e6d4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='2.2'/%3E%3Cpath d='M9.2 9.2h5.6l1.8 10.8h-9.2z'/%3E%3C/svg%3E")}
-.plan li.w{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5fa8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='3'/%3E%3Ccircle cx='12' cy='13' r='4.5'/%3E%3Cpath d='M12 13l2.2-2.2'/%3E%3C/svg%3E");border-left-color:var(--p)}
+.plan li.w{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23da0066' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='3'/%3E%3Ccircle cx='12' cy='13' r='4.5'/%3E%3Cpath d='M12 13l2.2-2.2'/%3E%3C/svg%3E");border-left-color:var(--p)}
 .plan .btn{width:100%;text-align:center}
 .tag{position:absolute;top:0;right:0;background:var(--p);color:#2a0716;font:800 13px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.12em;padding:4px 12px;text-transform:uppercase;z-index:2}
 .note{font-size:12px;color:var(--mu);margin-top:16px}
@@ -166,7 +166,7 @@ html.mo,html.mo body{overflow:hidden}
 .fx .rb{position:absolute;left:0;width:200%;height:160px;opacity:.5;animation:rbm 20s linear infinite}
 .fx .r1{top:18%}.fx .r2{top:60%;opacity:.3;animation-duration:28s;animation-direction:reverse}
 .fx .rb svg{width:100%;height:100%;display:block;overflow:visible}
-.fx .rb path{fill:none;stroke:#ff5fa8;stroke-width:1.6;filter:drop-shadow(0 0 6px #ff5fa899)}
+.fx .rb path{fill:none;stroke:#da0066;stroke-width:1.6;filter:drop-shadow(0 0 6px #ff5fa899)}
 .fx .r2 path{stroke:#ff8cc4}
 @keyframes rbm{to{transform:translate3d(-50%,0,0)}}
 .fx .o1{left:-22vmax;top:-12vmax}.fx .o2{right:-28vmax;bottom:-24vmax;animation-duration:32s;animation-delay:-10s}
@@ -185,12 +185,12 @@ html.mo,html.mo body{overflow:hidden}
 .it.on i{animation:pl 2.6s ease-in-out infinite}.cd b,.hs b{animation:gw 3s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.fx{display:none}}
 
-.fx .o2{background:radial-gradient(closest-side,#ff5fa826,transparent)}
+.fx .o2{background:radial-gradient(closest-side,#da006626,transparent)}
 .fi.tg{width:auto;height:auto;padding:.12em .7em;border:1.5px solid currentColor;border-radius:99px;font:800 calc(var(--s)*.32)/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;white-space:nowrap;background:#0006}
 .cd:nth-child(2) b,.hs div:nth-child(2) b{color:var(--p)}
-#cr{border-color:var(--p)}#cr.h{background:#ff5fa822}
+#cr{border-color:var(--p)}#cr.h{background:#da006622}
 /* weight journey card */
-.wt{position:absolute;right:5vw;top:24%;width:270px;z-index:4;padding:18px 20px 16px;background:linear-gradient(160deg,#101b1ccc,#0a0f10cc);border:1px solid #ff5fa855;border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 50px #ff5fa81f,0 0 30px #19e6d41a;animation:bob 6s ease-in-out infinite}
+.wt{position:absolute;right:5vw;top:24%;width:270px;z-index:4;padding:18px 20px 16px;background:linear-gradient(160deg,#101b1ccc,#0a0f10cc);border:1px solid #da006655;border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 50px #ff5fa81f,0 0 30px #19e6d41a;animation:bob 6s ease-in-out infinite}
 .wh{display:flex;justify-content:space-between;font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}.wh b{color:var(--t);font-weight:600}
 .wn{display:flex;align-items:baseline;gap:8px;margin-top:4px}.wn span{font:800 64px/1 'Barlow Condensed','Arial Narrow',sans-serif;font-variant-numeric:tabular-nums}.wn small{font:700 18px 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--p);letter-spacing:.1em}
 .wc{width:100%;height:auto;display:block;margin:6px 0 10px;overflow:visible}
@@ -201,12 +201,12 @@ html.mo,html.mo body{overflow:hidden}
 @media(max-width:1100px){.wt{position:relative;right:auto;top:auto;margin:26px 5vw 0;width:min(340px,90%)}}
 @media(max-width:900px){.hs{margin-top:26px}}
 /* DUBAI MAP + STORES */
-.dm{position:relative;height:420px;margin-top:44px;border:1px solid var(--ln);box-shadow:0 0 60px #ff5fa81f;overflow:hidden;background:#0a0f10}
+.dm{position:relative;height:420px;margin-top:44px;border:1px solid var(--ln);box-shadow:0 0 60px #da00661f;overflow:hidden;background:#0a0f10}
 .dm iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(1) contrast(.85) brightness(.8)}
-.dm::after{content:"";position:absolute;inset:0;background:#ff5fa833;mix-blend-mode:screen;pointer-events:none}
+.dm::after{content:"";position:absolute;inset:0;background:#da006633;mix-blend-mode:screen;pointer-events:none}
 .stores{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
 .sb{display:flex;align-items:center;gap:12px;padding:12px 22px;background:#0a0f10;border:1px solid var(--ln);border-radius:10px;color:#fff;text-decoration:none;transition:transform .3s,border-color .3s,box-shadow .3s}
-.sb:hover{border-color:var(--p);box-shadow:0 0 24px #ff5fa833;transform:translateY(-3px)}
+.sb:hover{border-color:var(--p);box-shadow:0 0 24px #da006633;transform:translateY(-3px)}
 .sb svg{width:28px;height:28px;flex:none}
 .sb span{font:800 20px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .sb small{display:block;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:none;color:var(--mu);margin-bottom:4px}
@@ -221,6 +221,102 @@ html.mo,html.mo body{overflow:hidden}
  .grid>.plan:nth-child(2){margin-top:56px}.grid>.plan:nth-child(3){margin-top:112px}
 }
 @media(min-width:1100px){#bag>div:nth-child(2){margin-top:90px}#bag>div:nth-child(3){margin-top:180px}}
+/* FREEDOM: mixed rose and teal gradient, animated */
+h1 .fr{color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#da0066,#1cdccc,#da0066);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 0 16px #1cdccc66) drop-shadow(0 0 22px #da006655);display:inline-block;padding-bottom:.08em;animation:fk 5s 2.5s infinite,fgrad 4s linear infinite}
+@keyframes fgrad{to{background-position:-200% 0}}
+/* HERO BUTTON: same animated rose and teal gradient as FREEDOM */
+#hero .b1{background:linear-gradient(90deg,#da0066,#1cdccc,#da0066);background-size:200% 100%;color:#fff;animation:fgrad 4s linear infinite,btnglow 2.4s ease-in-out infinite;box-shadow:0 0 22px #da006677,0 0 50px #1cdccc44}
+/* HERO PARAGRAPH: big uppercase word-by-word reveal, like About */
+.lead.fw2{max-width:980px;font:800 clamp(24px,3.2vw,44px)/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;letter-spacing:.01em}
+.fw2 .wd{opacity:.16;transition:opacity .35s,color .35s}
+.fw2 .wd.on{opacity:1}
+.fw2 .wd.on.h{color:#1cdccc;text-shadow:0 0 24px #1cdccc55}
+/* HERO PARAGRAPH: smaller, and stats moved below so nothing overlaps */
+.lead.fw2{max-width:760px;font-size:clamp(18px,2.1vw,28px);line-height:1.15;margin-bottom:0}
+.hs{position:relative;right:auto;bottom:auto;display:flex;gap:44px;margin-top:40px}
+.hs div{border-left:2px solid var(--t);border-right:0;padding:0 0 0 14px;text-align:left}
+.hs b{color:#fff!important}
+/* HERO SPACING: space between the paragraph and the buttons */
+.lead.fw2{margin-bottom:56px!important}
+/* FREEDOM: same animated effect as "Meet your coach", rose + teal + white */
+h1 .fr{background:linear-gradient(90deg,#da0066,#1cdccc,#ffffff,#1cdccc,#da0066);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none;animation:fk 5s 2.5s infinite,frflow 4s linear infinite,frglow 2.4s ease-in-out infinite}
+@keyframes frflow{to{background-position:-300% 0}}
+@keyframes frglow{0%,100%{filter:drop-shadow(0 0 14px #1cdccc99)}50%{filter:drop-shadow(0 0 18px #da0066aa)}}
+/* FREEDOM: more rose, less white, less teal */
+h1 .fr{background:linear-gradient(90deg,#da0066,#ff5fa8,#da0066,#1cdccc,#ff5fa8,#da0066);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+/* FREEDOM: always moving, slow and smooth, no flicker */
+h1 .fr{animation:frflow 12s linear infinite,frglow 6s ease-in-out infinite!important}
+/* FREEDOM: rose + white + teal, slow and smooth */
+h1 .fr{background:linear-gradient(90deg,#da0066,#ffffff,#1cdccc,#ffffff,#da0066);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:frflow 12s linear infinite,frglow 6s ease-in-out infinite!important}
+/* MEET YOUR COACH: centered title, no paragraph, video right below */
+#bio .sub{display:none!important}
+#bio .w{text-align:center}
+#bio h2{text-align:center;margin-left:auto;margin-right:auto}
+#bio .vf{max-width:980px;margin:40px auto 0}
+/* VIDEO NAME: white + rose + teal animated gradient */
+#bio .vc b{background:linear-gradient(90deg,#ffffff,#da0066,#1cdccc,#ffffff,#da0066,#1cdccc,#ffffff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:nameflow 6s linear infinite,nameglow 2.4s ease-in-out infinite}
+@keyframes nameflow{to{background-position:-300% 0}}
+@keyframes nameglow{0%,100%{filter:drop-shadow(0 0 12px #1cdccc88)}50%{filter:drop-shadow(0 0 16px #da006688)}}
+/* MARQUEE (STAY CONSISTENT / TRAIN SMART...): light rose + rose #da0066, FREEDOM untouched */
+.mq.b span{background:linear-gradient(90deg,#ff9fd0,#da0066,#ff9fd0,#da0066,#ff9fd0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;opacity:1;animation:venomflow 4s linear infinite;filter:drop-shadow(0 0 10px #da006699)}
+/* MARQUEE: color slowly shifts from light rose to rose #da0066 and back */
+@keyframes mqcolor{0%,100%{background-image:linear-gradient(90deg,#ff9fd0,#ff9fd0,#ff9fd0)}50%{background-image:linear-gradient(90deg,#da0066,#da0066,#da0066)}}
+.mq.b span{animation:venomflow 4s linear infinite,mqcolor 6s ease-in-out infinite;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;opacity:1}
+/* MARQUEE: rose slowly changes from dark (#8a0040) to light (#ff9fd0) and back */
+@property --rc{syntax:"<color>";initial-value:#da0066;inherits:true}
+@keyframes rcshift{0%,100%{--rc:#8a0040}50%{--rc:#ff9fd0}}
+.mq.b span{background:var(--rc);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;opacity:1;animation:rcshift 6s ease-in-out infinite;filter:drop-shadow(0 0 10px #da006699)}
+/* MARQUEE: rose outline, inside alternates between black and white */
+@keyframes mqfill{0%,100%{color:#050505;-webkit-text-fill-color:#050505}50%{color:#ffffff;-webkit-text-fill-color:#ffffff}}
+.mq.b span{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-stroke:2px #da0066;color:#050505;-webkit-text-fill-color:#050505;opacity:1;filter:drop-shadow(0 0 8px #da006699);animation:mqfill 4s ease-in-out infinite}
+
+/* MARQUEE COLORS: top band teal (light to dark), bottom band pink (dark to light) */
+@keyframes tealshift{0%,100%{color:#8ffcf4;-webkit-text-fill-color:#8ffcf4}50%{color:#0a7f76;-webkit-text-fill-color:#0a7f76}}
+@keyframes pinkshift{0%,100%{color:#7a0033;-webkit-text-fill-color:#7a0033}50%{color:#ffb3d6;-webkit-text-fill-color:#ffb3d6}}
+.mqs{background:#050505!important;border-block:1px solid #1cdccc55!important}
+.mq.a span{background:none!important;-webkit-text-stroke:0!important;animation:tealshift 5s ease-in-out infinite!important;filter:drop-shadow(0 0 8px #1cdccc88)}
+.mq.b span{background:none!important;-webkit-text-stroke:0!important;animation:pinkshift 5s ease-in-out infinite!important;filter:drop-shadow(0 0 10px #da006688)}
+/* METHOD IN ABOUT: normal flow, no sticky, so it sits above the cards */
+#about .mh{position:relative;top:auto}
+#about .tm{margin-top:40px}
+/* PACKAGES: wider rocking turn */
+@keyframes turn{0%,100%{rotate:y -22deg}50%{rotate:y 22deg}}
+.grid>.plan{animation:bob 7s ease-in-out infinite,turn 8s ease-in-out infinite!important}
+
+/* BUY NOW: fire glow outside the button, white + teal + pink */
+@keyframes firebtn{0%,100%{box-shadow:0 -2px 12px #ffffffaa,0 -8px 22px #1cdccc,0 -16px 34px #da0066aa}50%{box-shadow:0 -6px 18px #ffffff,0 -14px 30px #1cdccc,0 -26px 46px #da0066}}
+.plan .btn.b1{clip-path:none;border-radius:6px;position:relative;isolation:isolate;animation:firebtn 1.2s ease-in-out infinite}
+.plan .btn.b1:hover{transform:translateY(-3px) scale(1.04)}
+/* BUY NOW: white fire glow with pink flicker, no teal */
+@keyframes firebtn{0%,100%{box-shadow:0 -4px 14px #ffffffcc,0 -10px 26px #ffffff88,0 -18px 36px #ff5fa8aa}50%{box-shadow:0 -8px 22px #ffffff,0 -18px 36px #ffffffaa,0 -30px 52px #ff5fa8cc}}
+.plan li small{display:block;color:var(--mu);font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:400;line-height:1.4;letter-spacing:0;text-transform:none;margin-top:4px}
+/* BOOK BLOCK under the packages, same style as the cards */
+.book{position:relative;overflow:hidden;margin-top:50px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding:34px 30px;background:linear-gradient(160deg,#101819,#060909);border:1px solid var(--ln)}
+.book::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at 90% 0%,#da006626,transparent 60%);pointer-events:none}
+.book h3{font-size:clamp(34px,4vw,52px);color:var(--t)}
+.book p{color:var(--mu);font-size:14px;max-width:560px;margin-top:6px}
+.book ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;color:#cfdadc;font-size:14px}
+.book li::before{content:"✓";color:var(--p);margin-right:10px;font-weight:700}
+.book-buy{display:grid;gap:14px;justify-items:center;text-align:center;position:relative;z-index:1}
+.book .price{font:800 56px 'Barlow Condensed',sans-serif}
+.book .price small{font:400 12px Inter;color:var(--mu);letter-spacing:.08em}
+.book .btn{white-space:nowrap}
+@media(max-width:760px){.book{grid-template-columns:1fr}}
+
+/* COACH BACKGROUND: photo + big CA with fire-like teal, rose, white glow */
+.coachbg{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:url("coach.jpg") 72% center/cover no-repeat;opacity:.28;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 55%);mask-image:linear-gradient(90deg,transparent 8%,#000 55%)}
+.cabig{position:absolute;right:5vw;top:50%;transform:translateY(-50%);font:800 clamp(200px,40vw,540px)/.8 'Barlow Condensed',sans-serif;letter-spacing:-.02em;background:linear-gradient(90deg,#1cdccc,#ffffff,#da0066,#1cdccc,#ffffff,#da0066);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:fireflow 6s linear infinite,firepulse 1.8s ease-in-out infinite}
+@keyframes fireflow{to{background-position:-300% 0}}
+@keyframes firepulse{0%,100%{filter:drop-shadow(0 0 14px #1cdccc) drop-shadow(0 -10px 30px #da0066aa)}50%{filter:drop-shadow(0 0 22px #ffffff) drop-shadow(0 -22px 50px #da0066) drop-shadow(0 -40px 70px #1cdccc88)}}
+@media(max-width:900px){.cabig{right:-6vw;opacity:.7}.coachbg{opacity:.18}}
+
+/* LOADER v2: coach photo visible, CA teal/rose/white with glow */
+#ld .p1{background-image:linear-gradient(#03040459,#03040459),url("coach.jpg");background-size:100vw 100vh,100vw 100vh;background-position:center top,center top;background-repeat:no-repeat}
+#ld .p2{background-image:linear-gradient(#03040459,#03040459),url("coach.jpg");background-size:100vw 100vh,100vw 100vh;background-position:center top,center -50vh;background-repeat:no-repeat}
+#ld .ca{color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;background:linear-gradient(90deg,#1cdccc,#ffffff,#da0066,#1cdccc,#ffffff,#da0066) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:ldflow 4s linear infinite;clip-path:none;filter:drop-shadow(0 0 14px #1cdccc) drop-shadow(0 0 26px #da006699)}
+@keyframes ldflow{to{background-position:-300% 0}}
+
+
 </style></head>
 <body>
 <div id="ld"><div class="pn p1"></div><div class="pn p2"></div><div class="ct"><div class="ca">CA</div><div class="nm">Carthage Athletica</div><div class="bar"><i></i></div></div></div>
@@ -230,12 +326,12 @@ html.mo,html.mo body{overflow:hidden}
 <div class="nr"><button class="cl" type="button" data-open="login">Client Login</button><a class="st" href="#packages">Start</a><button class="bg" id="bg" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></div></nav>
 <div class="mm" id="mm"><a href="#about">About</a><a href="#method">Method</a><a href="#packages">Packages</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 
-<header id="hero"><div class="gf"></div><canvas id="cv" aria-hidden="true"></canvas>
+<header id="hero"><div class="gf"></div><canvas id="cv" aria-hidden="true"></canvas><div class="coachbg" aria-hidden="true"><span class="cabig">CA</span></div>
 
 <div class="wt" data-h style="--d:700" aria-hidden="true"><div class="wh"><span>Sample journey</span><b>12 weeks</b></div><div class="wn"><span id="kg">92.0</span><small>KG</small></div><svg class="wc" viewBox="0 0 220 70"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#19e6d4"/><stop offset="1" stop-color="#ff5fa8"/></linearGradient></defs><path class="wl" pathLength="1" d="M4 8C40 12 55 24 85 30S140 44 170 52 205 60 214 62"/><circle class="wd2" cx="214" cy="62" r="4.5"/></svg><span class="wp">−17.0 KG</span></div>
 <div class="hw"><p class="eb" data-h>Weight loss coaching · Dubai</p>
 <h1 id="h1"><span class="ln"><span>Discipline</span></span><span class="ln"><span>Builds</span></span><span class="ln"><span class="fr">Freedom</span></span></h1>
-<p class="lead" data-h style="--d:300">Science-based training, smart nutrition and real accountability, built into one system that helps you lose weight and keep it off.</p>
+<p class="lead fw2" data-hl="in-person coaching" data-h style="--d:300">In-person coaching across Dubai. Train with Coach Aymen at Oxygen Al Khawaneej, 7 Wellness Al Quoz, Elite Club Silicon Oasis and District 1 Community, with science-based training and smart nutrition built around you.</p>
 <div class="cta" data-h style="--d:450"><a class="btn b1" href="#packages">Start your transformation</a><a class="btn b2" href="#method">See the method</a></div></div>
 <div class="hs" data-h style="--d:600"><div><b data-n="15" data-s="+">0</b><span>Years experience</span></div><div><b data-n="1000" data-s="+">0</b><span>Transformations</span></div></div>
 <div class="scr" aria-hidden="true"></div></header>
@@ -249,22 +345,25 @@ html.mo,html.mo body{overflow:hidden}
 
 <div class="mqw" aria-hidden="true"><div class="mqs"><div class="mq a"><div><span>Lose weight ✦ Feel stronger ✦ Gain confidence ✦ Own your body ✦ Lose weight ✦ Feel stronger ✦ Gain confidence ✦ Own your body ✦ </span><span>Lose weight ✦ Feel stronger ✦ Gain confidence ✦ Own your body ✦ Lose weight ✦ Feel stronger ✦ Gain confidence ✦ Own your body ✦ </span></div></div><div class="mq b"><div><span>Train smart ✦ Eat with intent ✦ Track progress ✦ Stay consistent ✦ Train smart ✦ Eat with intent ✦ Track progress ✦ Stay consistent ✦ </span><span>Train smart ✦ Eat with intent ✦ Track progress ✦ Stay consistent ✦ Train smart ✦ Eat with intent ✦ Track progress ✦ Stay consistent ✦ </span></div></div></div></div>
 
-<section id="about"><div class="w"><p class="fw" id="fw" data-hl="discipline builds freedom">Based in Dubai, Coach Aymen Othmani turns structure into results. Over 15 years and 1000 transformations, one belief holds: discipline builds freedom. Replace this with your own story and credentials.</p>
-<div class="cards"><div class="cd" data-r><b data-n="15" data-s="+">0</b><span>Years of coaching experience</span></div><div class="cd" data-r style="--d:120"><b data-n="1000" data-s="+">0</b><span>Client transformations</span></div><div class="cd" data-r style="--d:240"><b data-n="100" data-s="%">0</b><span>Personalised plans, never templates</span></div></div></div></section>
-
-<section id="method"><div class="w"><div class="mh"><h2 data-r>The coaching <span>method</span></h2><p class="sub" data-r>A structured process built around your goals, from day one to your transformation.</p></div>
+<section id="about"><div class="w">
+    <section id="method"><div class="w"><div class="mh"><h2 data-r>The coaching <span>method</span></h2><p class="sub" data-r>A structured process built around your goals, from day one to your transformation.</p></div>
 <div class="tm" id="tm"><div class="fl"></div>
 <div class="it"><i>01</i><h3>Assess</h3><p>Your goals, history and lifestyle define the starting point.</p></div>
 <div class="it"><i>02</i><h3>Plan</h3><p>Training and nutrition built together as one system.</p></div>
 <div class="it"><i>03</i><h3>Execute</h3><p>Follow the program, log every session, stay accountable.</p></div>
 <div class="it"><i>04</i><h3>Adapt</h3><p>Your progress data drives every adjustment.</p></div></div></div></section>
 
-<section id="packages"><div class="w"><h2 data-r>Coaching <span>packages</span></h2><p class="sub" data-r>One-time payment. No monthly subscription, no automatic renewals.</p>
+<div class="cards"><div class="cd" data-r><b data-n="15" data-s="+">0</b><span>Years of coaching experience</span></div><div class="cd" data-r style="--d:120"><b data-n="1000" data-s="+">0</b><span>Client transformations</span></div><div class="cd" data-r style="--d:240"><b data-n="100" data-s="%">0</b><span>Personalised plans, never templates</span></div></div></div></section>
+
+
+
+<section id="packages"><div class="w"><h2 data-r>Coaching <span>packages</span></h2><p class="sub" data-r>Monthly packages, billed every month. Cancel anytime.</p>
 <div class="grid">
-<div class="plan" data-r><h3>Basic</h3><div class="price" data-price="basic">AED <small>ONE-TIME</small></div><ul><li class="s">Personalised training program</li><li class="s">Client portal access</li><li class="w">Progress tracking</li></ul><button class="btn b1" type="button" onclick="buy('basic')">Buy now</button></div>
-<div class="plan" data-r style="--d:150"><h3>Advanced</h3><div class="price" data-price="advanced">AED <small>ONE-TIME</small></div><ul><li class="s">Everything in Basic</li><li class="w">Custom nutrition planning</li><li class="w">Body measurement reviews</li><li class="s">Professional follow-up</li></ul><button class="btn b1" type="button" onclick="buy('advanced')">Buy now</button></div>
-<div class="plan" data-r style="--d:300"><span class="tag">Most complete</span><h3>VIP</h3><div class="price" data-price="vip">AED <small>ONE-TIME</small></div><ul><li class="s">Everything in Advanced</li><li class="s">Priority personal coaching</li><li class="s">Performance optimisation</li><li class="w">Direct access to Coach Aymen</li></ul><button class="btn b1" type="button" onclick="buy('vip')">Buy now</button></div>
-</div><p class="note" id="bn"></p></div></section>
+<div class="plan" data-r><h3>Basic</h3><div class="price" data-price="basic">$50 <small>/MONTH</small></div><ul><li class="s">Personalised training program<small>A training plan built around your level, schedule and goals, updated as you progress.</small></li><li class="s">Client portal access<small>Your own space to see your program, check-ins and progress, anytime.</small></li><li class="w">Progress tracking<small>Log your weight and measurements, and see your results on a clear chart.</small></li></ul><button class="btn b1" type="button" onclick="buy('basic')">Buy now</button></div>
+<div class="plan" data-r style="--d:150"><h3>Advanced</h3><div class="price" data-price="advanced">$100 <small>/MONTH</small></div><ul><li class="s">Personalised training program<small>A full training plan built around your level, schedule and goals, with regular updates.</small></li><li class="w">Custom nutrition planning<small>A practical meal plan with calories and macros set around your goal and your daily routine.</small></li><li class="w">Body measurement reviews<small>Regular check-ins on weight, chest and waist, so we adjust based on real numbers.</small></li><li class="s">Professional follow-up<small>Direct review of your progress with me, and clear adjustments each time you need them.</small></li></ul><button class="btn b1" type="button" onclick="buy('advanced')">Buy now</button></div>
+<div class="plan" data-r style="--d:300"><span class="tag">Most complete</span><h3>VIP</h3><div class="price" data-price="vip">$150 <small>ONE-TIME</small></div><ul><li class="s">Custom nutrition planning<small>A practical meal plan with calories and macros set around your goal and your daily routine.</small></li><li class="w">Body measurement reviews<small>Regular check-ins on weight, chest and waist, so we adjust based on real numbers.</small></li><li class="s">Professional follow-up<small>Direct review of your progress with me, and clear adjustments each time you need them.</small></li><button class="btn b1" type="button" onclick="buy('vip')">Buy now</button></div>
+</div><p class="note" id="bn"></p><div class="book" data-r><span class="tag">New</span><div><h3>Weight Loss Secrets</h3><p>A practical e-book with 15 essential tips to help you lose weight and keep it off.</p><ul><li>Simple habits that support fat loss</li><li>How to build meals you can keep up with</li><li>Common mistakes that slow your progress</li><li>How to stay consistent when motivation drops</li></ul></div><div class="book-buy"><div class="price" data-price="book">$15 <small>E-BOOK</small></div><button class="btn b1" type="button" onclick="buy('book')">Buy now</button></div></div>
+</div></section>
 
 <section id="results"><div class="w"><h2 data-r>Real <span>transformations</span></h2><p class="sub" data-r>Drag the slider to compare. Add only real client photos, with each client’s permission.</p><div class="grid" id="bag"></div></div></section>
 
@@ -335,7 +434,7 @@ if(bv){bv.muted=true;bv.defaultMuted=true;bv.playsInline=true;
  if(RM){bv.controls=true}else{var vio=new IntersectionObserver(function(e){if(e[0].isIntersecting)play();else bv.pause()},{threshold:.35});vio.observe(bv);off.push(function(){vio.disconnect()});
   on(vf,"click",function(){if(bv.paused)play();else bv.pause()})}
  if(sn)on(sn,"click",function(e){e.stopPropagation();bv.muted=!bv.muted;sn.classList.toggle("on",!bv.muted);sn.setAttribute("aria-label",bv.muted?"Turn sound on":"Turn sound off");if(!bv.muted)play()})}
-var ICONS=["<rect x='4' y='3' width='16' height='18' rx='3'/><circle cx='12' cy='13' r='4.5'/><path d='M12 13l2.2-2.2'/>","<circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3'/><path d='M12 4v5M4 12h5'/>","<path d='M12 7c-3-2-7 0-7 5 0 4 3 8 5 8 1 0 1.2-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-5-4-7-7-5z'/><path d='M12 7c0-2 1-3 3-4'/>","<path d='M5 19C5 10 10 5 20 4c0 10-5 15-15 15z'/><path d='M5 19l8-8'/>","<path d='M12 3C8 9 6 11.5 6 15a6 6 0 0 0 12 0c0-3.5-2-6-6-12z'/>","<path d='M3 7l6 6 4-4 8 8'/><path d='M21 17h-5M21 17v-5'/>","<circle cx='12' cy='4.5' r='2.2'/><path d='M9.2 9.2h5.6l1.8 10.8h-9.2z'/>","<circle cx='12' cy='4.5' r='2'/><path d='M12 8v6M12 9l-5-3M12 9l5-3M12 14l-3 6M12 14l3 6'/>","<path d='M12 20S4 15 4 9.2A4.4 4.4 0 0 1 12 6.8 4.4 4.4 0 0 1 20 9.2C20 15 12 20 12 20z'/>","<path d='M12 20c-3.5 0-6-2.5-6-6 0-3 2-4.5 3-7 1.5 2 2 3 2 4 1-1 1.5-2.5 1-5 3 2 6 4.5 6 8 0 3.5-2.5 6-6 6z'/>","<path d='M3 16h18v2H3z'/><path d='M3 16c0-4 3-6 6-6 2 0 3 2 5 3 2 1 5 1 7 3'/>","<path d='M3 12h4l2-4 3 8 2-4h7'/>"],TAGS=["-8 KG","-12 KG","-5 KG","-10 KG","-6 KG"],COL=["#ff5fa8","#ff8cc4","#19e6d4","#ff5fa8"];
+var ICONS=["<rect x='4' y='3' width='16' height='18' rx='3'/><circle cx='12' cy='13' r='4.5'/><path d='M12 13l2.2-2.2'/>","<circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3'/><path d='M12 4v5M4 12h5'/>","<path d='M12 7c-3-2-7 0-7 5 0 4 3 8 5 8 1 0 1.2-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-5-4-7-7-5z'/><path d='M12 7c0-2 1-3 3-4'/>","<path d='M5 19C5 10 10 5 20 4c0 10-5 15-15 15z'/><path d='M5 19l8-8'/>","<path d='M12 3C8 9 6 11.5 6 15a6 6 0 0 0 12 0c0-3.5-2-6-6-12z'/>","<path d='M3 7l6 6 4-4 8 8'/><path d='M21 17h-5M21 17v-5'/>","<circle cx='12' cy='4.5' r='2.2'/><path d='M9.2 9.2h5.6l1.8 10.8h-9.2z'/>","<circle cx='12' cy='4.5' r='2'/><path d='M12 8v6M12 9l-5-3M12 9l5-3M12 14l-3 6M12 14l3 6'/>","<path d='M12 20S4 15 4 9.2A4.4 4.4 0 0 1 12 6.8 4.4 4.4 0 0 1 20 9.2C20 15 12 20 12 20z'/>","<path d='M12 20c-3.5 0-6-2.5-6-6 0-3 2-4.5 3-7 1.5 2 2 3 2 4 1-1 1.5-2.5 1-5 3 2 6 4.5 6 8 0 3.5-2.5 6-6 6z'/>","<path d='M3 16h18v2H3z'/><path d='M3 16c0-4 3-6 6-6 2 0 3 2 5 3 2 1 5 1 7 3'/>","<path d='M3 12h4l2-4 3 8 2-4h7'/>"],TAGS=["-8 KG","-12 KG","-5 KG","-10 KG","-6 KG"],COL=["#da0066","#ff8cc4","#19e6d4","#ff5fa8"];
 function rnd(a,b){return a+Math.random()*(b-a)}
 function buildFx(){var sm=innerWidth<700,n=sm?15:30,h='<i class="ob o1"></i><i class="ob o2"></i><div class="rb r1"><svg viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 80Q50 130 100 80T200 80T400 80T600 80T800 80T1000 80T1200 80"/></svg></div><div class="rb r2"><svg viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 80Q75 20 150 80T300 80T450 80T600 80T750 80T900 80T1050 80T1200 80"/></svg></div>',i,s,z,c;
  function pos(){return '<div class="fp" style="--x:'+rnd(0,92).toFixed(0)+'%;--k:'+rnd(-1.6,1.6).toFixed(2)+'">'}
@@ -365,12 +464,39 @@ if(!RM){
   if(!vis||!g)return;
   cx+=(mx-cx)*.05;cy+=(my-cy)*.05;if(h1&&innerWidth>900)h1.style.transform="translate("+(cx*-24)+"px,"+(cy*-12-sy*.08)+"px)";
   g.clearRect(0,0,HW,HH);g.globalCompositeOperation="lighter";
-  P.forEach(function(q){q.y-=q.v;q.s+=.03;if(q.y<-10){q.y=HH+10;q.x=Math.random()*HW}var x=q.x+Math.sin(q.s)*14-cx*q.r*30;g.beginPath();g.arc(x,q.y,q.r,0,6.283);g.fillStyle="rgba("+q.c+","+q.a*(.5+.5*Math.sin(q.s*2))+")";g.shadowColor=q.c==="255,95,168"?"#ff5fa8":"#19e6d4";g.shadowBlur=q.r*5;g.fill()})})()
+  P.forEach(function(q){q.y-=q.v;q.s+=.03;if(q.y<-10){q.y=HH+10;q.x=Math.random()*HW}var x=q.x+Math.sin(q.s)*14-cx*q.r*30;g.beginPath();g.arc(x,q.y,q.r,0,6.283);g.fillStyle="rgba("+q.c+","+q.a*(.5+.5*Math.sin(q.s*2))+")";g.shadowColor=q.c==="255,95,168"?"#da0066":"#19e6d4";g.shadowBlur=q.r*5;g.fill()})})()
 }
 return function destroy(){alive=false;cancelAnimationFrame(raf);off.forEach(function(f){f()});timers.forEach(clearTimeout);io.disconnect();if(fxEl&&fxEl.parentNode)fxEl.parentNode.removeChild(fxEl);H.classList.remove("ready","mo")};
 }
 
 initCoachEffects({prices:PRICES});
 </script>
-
+<script>
+(function(){
+ var els=[].slice.call(document.querySelectorAll(".fw2"));
+ if(!els.length)return;
+ function ranges(low,list,cls,out){
+  list.forEach(function(ph){if(!ph)return;var at=low.indexOf(ph);while(at>=0){out.push({s:at,e:at+ph.length,c:cls});at=low.indexOf(ph,at+ph.length)}});
+  return out;
+ }
+ els.forEach(function(p){
+  var txt=p.textContent,low=txt.toLowerCase(),
+      hl=(p.dataset.hl||"").toLowerCase().split("|"),
+      gy=(p.dataset.gy||"").toLowerCase().split("|"),
+      R=ranges(low,gy,"g",ranges(low,hl,"h",[])),
+      pos=0,h="";
+  txt.split(" ").forEach(function(w){
+   var st=pos,en=pos+w.length,k="";
+   pos+=w.length+1;
+   R.forEach(function(r){if(st<r.e&&en>r.s)k+=r.c});
+   h+='<span class="wd'+(k.indexOf("h")>=0?" h":"")+(k.indexOf("g")>=0?" g":"")+'">'+w+" </span>";
+  });
+  p.innerHTML=h;
+ });
+ var W=[].slice.call(document.querySelectorAll(".fw2 .wd"));
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){W.forEach(function(w){w.classList.add("on")});return}
+ function upd(){var r=els[0].getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.9-r.top)/(innerHeight*.35))),n=Math.round(W.length*p);W.forEach(function(w,i){w.classList.toggle("on",i<n)})}
+ addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+})();
+</script>
 </body></html>
