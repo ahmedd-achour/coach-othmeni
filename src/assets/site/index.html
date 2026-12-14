@@ -365,8 +365,39 @@ h1 .fr{background:linear-gradient(90deg,#da0066,#ffffff,#1cdccc,#ffffff,#da0066)
 
 
 
+/* LOADER ALIGNMENT: logo + text centered as one group, bigger logo, soft dark glow behind text */
+#ld .ct{gap:10px!important;transform:none!important;isolation:isolate}
+#ld .ct::before{content:"";position:absolute;inset:-12% -14%;background:radial-gradient(closest-side,rgba(5,6,7,.78),rgba(5,6,7,0));z-index:-1;pointer-events:none}
+#ld .ca-wrap{width:clamp(260px,44vw,520px)!important;margin-bottom:-4vh}
+#ld .nm{margin-top:6px}
+/* LOADER ALIGNMENT v2 (forced) */
+#ld .ct{gap:10px!important;transform:none!important}
+#ld .ca-wrap{width:clamp(260px,44vw,520px)!important;margin-bottom:-4vh!important}
+#ld .nm{margin-top:6px!important}
+/* LOADER TEXT + LOGO v7: bigger, neon, matching the background */
+#ld .ct::before{display:none!important}
+#ld .ct{gap:16px!important}
+#ld .ca-wrap{width:clamp(280px,42vw,520px)!important}
+#ld .ca-img{filter:brightness(1.3) saturate(1.4) drop-shadow(0 0 10px #ffffff)!important}
+#ld .nm{background:none!important;animation:none!important;color:#f2f6f6!important;-webkit-text-fill-color:#f2f6f6!important;font:800 clamp(30px,4.6vw,58px)/1 'Barlow Condensed',sans-serif!important;letter-spacing:.2em!important;text-transform:uppercase;text-shadow:0 0 22px #ffffff55,0 0 44px #1cdccc66!important;filter:none!important}
+#ld .nm span{display:block;margin-top:12px;font:700 clamp(14px,1.7vw,19px) Inter,sans-serif!important;letter-spacing:.3em!important;color:#ff5fa8!important;-webkit-text-fill-color:#ff5fa8!important;text-shadow:0 0 14px #da0066cc!important;text-transform:uppercase}
+#ld .tg{font:700 clamp(14px,1.6vw,18px) Inter,sans-serif;letter-spacing:.32em;color:#ffffff;text-transform:uppercase;text-shadow:0 0 14px #1cdccc99}
+#ld .tg i{font-style:normal;color:#da0066;margin:0 .45em;text-shadow:0 0 10px #da0066}
+#ld .bar{width:min(520px,78vw)!important;height:14px!important;border-radius:99px;border:1px solid #1cdccc88;box-shadow:0 0 22px #1cdccc55}
+#ld .bar i{background:linear-gradient(90deg,#1cdccc,#ffffff 55%,#da0066)!important;box-shadow:0 0 16px #1cdccc,0 0 26px #da006699!important;border-radius:99px}
+#ld .ld-txt{font:700 15px Inter,sans-serif;letter-spacing:.42em;color:#ffffff;text-indent:.42em;text-transform:uppercase;text-shadow:0 0 12px #da0066aa}
 
 
+/* PHONE ONLY: smaller logo and text so they match the background on small screens */
+@media (max-width:600px){
+#ld .ct{gap:12px!important}
+#ld .ca-wrap{width:min(60vw,280px)!important;margin-bottom:0!important}
+#ld .nm{font-size:clamp(22px,7vw,30px)!important;letter-spacing:.14em!important}
+#ld .nm span{font-size:12px!important;margin-top:8px!important;letter-spacing:.22em!important}
+#ld .tg{font-size:11px!important;letter-spacing:.2em!important}
+#ld .bar{width:min(300px,74vw)!important;height:10px!important}
+#ld .ld-txt{font-size:12px!important;letter-spacing:.3em!important;text-indent:.3em}
+}
 </style></head>
 <body>
 
