@@ -319,9 +319,58 @@ h1 .fr{background:linear-gradient(90deg,#da0066,#ffffff,#1cdccc,#ffffff,#da0066)
 .coachbg{display:none!important}
 /* HERO: no photo, keep big CA with FREEDOM effect */
 .coachbg{background:none!important;opacity:1}
+/* LOADER FINAL: no photo, special dark background with teal/rose glows, FREEDOM-style CA and name */
+#ld .p1,#ld .p2{background-image:radial-gradient(circle at 22% 35%,#1cdccc38,transparent 42%),radial-gradient(circle at 78% 66%,#da006640,transparent 44%),linear-gradient(#050505,#0b0b0b 50%,#050505);background-size:100vw 100vh;background-repeat:no-repeat;background-color:#050505}
+#ld .p1{background-position:center top}
+#ld .p2{background-position:center -50vh}
+#ld .ca{color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;background:linear-gradient(90deg,#1cdccc,#ffffff,#da0066,#1cdccc,#ffffff,#da0066) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:ldflow 4s linear infinite;clip-path:none;filter:drop-shadow(0 0 14px #1cdccc) drop-shadow(0 0 26px #da006699) drop-shadow(0 6px 0 #000)}
+#ld .nm{color:transparent;-webkit-text-fill-color:transparent;font-size:15px;letter-spacing:.42em;background:linear-gradient(90deg,#1cdccc,#ffffff,#da0066,#1cdccc,#ffffff,#da0066) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:ldflow 4s linear infinite;filter:drop-shadow(0 0 8px #1cdccc88)}
+@keyframes ldflow{to{background-position:-300% 0}}
+/* LOGO: slow color shifting (teal, white, rose) with a breathing glow */
+@keyframes logoShift{0%{color:#1cdccc}33%{color:#ffffff}66%{color:#da0066}100%{color:#1cdccc}}
+@keyframes logoGlow{0%,100%{text-shadow:0 0 8px #1cdccc88}50%{text-shadow:0 0 20px #da006688,0 0 30px #ffffff33}}
+.logo{animation:logoShift 9s ease-in-out infinite,logoGlow 4s ease-in-out infinite}
+.logo b{color:inherit;animation:logoShift 9s ease-in-out infinite;animation-delay:-4.5s}
+.logo small{animation:logoShift 9s ease-in-out infinite;animation-delay:-2s}
+#ld .nm{animation:logoShift 9s ease-in-out infinite;color:transparent!important;-webkit-text-fill-color:currentColor}
+#ld .ca-img{display:block;width:clamp(220px,36vw,400px);height:auto;clip-path:inset(0 calc(100% - var(--p,0)*1%) 0 0);filter:brightness(0) invert(1) drop-shadow(0 0 14px #1cdccc) drop-shadow(0 0 30px #da006699);animation:logoPulse 3s ease-in-out infinite}
+@keyframes logoPulse{0%,100%{filter:brightness(0) invert(1) drop-shadow(0 0 12px #1cdccc) drop-shadow(0 0 26px #1cdccc55)}50%{filter:brightness(0) invert(1) drop-shadow(0 0 16px #da0066) drop-shadow(0 0 36px #da006688)}}
+/* LOADER LOGO: FREEDOM-style gradient inside the logo shape, glow and float */
+#ld .ca-img{display:block;width:clamp(220px,36vw,400px);aspect-ratio:1/1;background:linear-gradient(90deg,#1cdccc,#ffffff,#da0066,#1cdccc,#ffffff,#da0066) 0 0/300% 100%;-webkit-mask:url("logo.png") center/contain no-repeat;mask:url("logo.png") center/contain no-repeat;clip-path:inset(0 calc(100% - var(--p,0)*1%) 0 0);filter:drop-shadow(0 0 12px #1cdccc) drop-shadow(0 0 28px #da006699);animation:ldflow 4s linear infinite,caGlow 3s ease-in-out infinite,caFloat 4s ease-in-out infinite}
+@keyframes caGlow{0%,100%{filter:drop-shadow(0 0 12px #1cdccc) drop-shadow(0 0 28px #1cdccc55)}50%{filter:drop-shadow(0 0 18px #da0066) drop-shadow(0 0 40px #da006688) drop-shadow(0 0 60px #ffffff33)}}
+@keyframes caFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.02)}}
+/* LOADER LOGO v3: bright FREEDOM gradient + fire rising out of the letters */
+#ld .ca-wrap{position:relative;width:clamp(220px,36vw,400px);aspect-ratio:1/1;display:grid;place-items:center;animation:fireFlicker 1.8s ease-in-out infinite,ldFloat 4s ease-in-out infinite}
+#ld .ca-wrap>div{grid-area:1/1;width:100%;height:100%;-webkit-mask:url("logo.png") center/contain no-repeat;mask:url("logo.png") center/contain no-repeat}
+#ld .ca-img{background:linear-gradient(90deg,#1cdccc,#ffffff,#da0066,#1cdccc,#ffffff,#da0066) 0 0/300% 100%;animation:ldflow 3s linear infinite;filter:brightness(1.35) saturate(1.5);clip-path:none}
+@keyframes fireFlicker{
+ 0%,100%{filter:drop-shadow(0 -6px 8px #ffffffcc) drop-shadow(0 -16px 14px #ff5fa8) drop-shadow(0 -30px 26px #da0066aa) drop-shadow(0 -46px 40px #1cdccc55)}
+ 35%{filter:drop-shadow(3px -12px 8px #ffffff) drop-shadow(-3px -24px 16px #ff5fa8) drop-shadow(3px -42px 30px #da0066cc) drop-shadow(0 -62px 46px #1cdccc66)}
+ 70%{filter:drop-shadow(-3px -9px 8px #ffffffcc) drop-shadow(3px -20px 14px #ff5fa8) drop-shadow(-3px -36px 28px #da0066bb) drop-shadow(0 -54px 44px #1cdccc55)}
+}
+@keyframes ldFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* LOADER BG v5: full image on every screen (phones, tablets, PC), cover-style, works on iPhone and Android */
+#ld .p1,#ld .p2{background-image:linear-gradient(rgba(5,6,7,.35),rgba(5,6,7,.35)),url("loader.png")!important;background-repeat:no-repeat!important;background-color:#050607!important;background-size:auto,max(100vw,56.28vh) auto!important}
+#ld .p1{background-position:center top,center top!important}
+#ld .p2{background-position:center bottom,center bottom!important}
+#ld .ld-smoke,#ld .ld-floor{display:none!important}
+#ld .ct{display:grid!important}
+
+/* LOADER FULL IMAGE v6: one continuous picture on the whole screen, fades out on exit */
+#ld{background:linear-gradient(rgba(5,6,7,.35),rgba(5,6,7,.35)),url("loader.png") center center/cover no-repeat #050607!important;transition:opacity .9s ease .25s}
+#ld .pn{background:none!important}
+#ld.go{opacity:0}
+#ld.go .p1,#ld.go .p2{transform:none!important}
+
+
+
+
+
 </style></head>
 <body>
-<div id="ld"><div class="pn p1"></div><div class="pn p2"></div><div class="ct"><div class="ca">CA</div><div class="nm">Carthage Athletica</div><div class="bar"><i></i></div></div></div>
+
+<div id="ld"><div class="pn p1"></div><div class="pn p2"></div><div class="ld-smoke s1"></div><div class="ld-smoke s2"></div><div class="ld-floor"></div><div class="ct"><div class="ca-wrap"><div class="ca-img" role="img" aria-label="Carthage Athletica logo"></div></div><div class="nm">Carthage <span class="a">Athletica</span></div><div class="by">by Coach Aymen Othmani</div><div class="tg">Train <i>•</i> Transform <i>•</i> Achieve</div><div class="bar"><i></i></div><div class="ld-txt">Loading...</div></div></div>
 <div id="cr"></div>
 <nav id="nv"><i id="pg"></i><div class="in"><a class="logo" href="#hero">Carthage <b>Athletica</b><small>by Coach Aymen Othmani</small></a>
 <ul><li><a href="#about">About</a></li><li><a href="#method">Method</a></li><li><a href="#packages">Packages</a></li><li><a href="#results">Results</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
