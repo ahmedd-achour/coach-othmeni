@@ -503,8 +503,10 @@ img,video{max-width:100%}
 <script>
 var API_BASE="",CONTACT_EMAIL="",PRICES={basic:"",advanced:"",vip:""};
 var Q=function(s){return document.querySelector(s)};
-async function buy(plan){var n=Q("#bn");if(!API_BASE){n.textContent="Checkout is not connected yet (preview). In Angular, listen to (buyPlan).";return}
- try{var r=await fetch(API_BASE+"/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan:plan})});var d=await r.json();if(d.url)location.href=d.url;else throw 0}catch(e){n.textContent="Could not start checkout. Please try again."}}
+function buy(plan){
+  if(plan==='book') plan='ebook';
+  window.parent.postMessage({type:'buy', plan:plan}, window.location.origin);
+}
 async function doLogin(email,password){var m=Q("#lm");if(!API_BASE){m.textContent="Login is not connected yet (preview). In Angular, listen to (login).";return}
  try{var r=await fetch(API_BASE+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,password:password})});if(!r.ok)throw 0;location.href="/portal"}catch(e){m.textContent="Login failed. Check your details."}}
 function doSend(name,msg){location.href="mailto:"+CONTACT_EMAIL+"?subject=Coaching%20enquiry&body="+encodeURIComponent(msg+"\n"+name)}

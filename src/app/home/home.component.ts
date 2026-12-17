@@ -528,6 +528,13 @@ openApp(): void {
   ) {}
 
   ngOnInit(): void {
+        window.addEventListener('message', (e: MessageEvent) => {
+      if (e.origin !== window.location.origin) return;
+      if (e.data?.type !== 'buy') return;
+      if (e.data.plan === 'ebook') { this.buyEbook(); return; }
+      const tier = this.pricingTiers.find(t => t.productKey === e.data.plan);
+      if (tier) this.openPopup(tier);
+    });
     this.route.queryParams.subscribe(params => {
       if (params['stripetest'] === '1' && !this.pricingTiers.includes(this.testTier)) {
         this.pricingTiers = [...this.pricingTiers, this.testTier];
