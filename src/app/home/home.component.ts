@@ -132,6 +132,7 @@ export interface FormData {
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit, AfterViewInit {
+    private readonly CONTACT_EMAIL = 'carthageathletica@gmail.com';
 
   metrics: Metric[] = [
     { value: '15+', label: 'Years Experience' },
@@ -488,37 +489,43 @@ openApp(): void {
   }
 
   /** Called when Stripe sends the customer back with ?session_id=... */
-  private async confirmPayment(sessionId: string): Promise<void> {
+    private async confirmPayment(sessionId: string): Promise<void> {
     try {
-      const fn = httpsCallable<{ sessionId: string }, { paid: boolean; kind: string | null; ebookUrl: string | null }>(
-        this.functions,
-        'verifyCheckoutSession'
-      );
+      const fn = httpsCallable<
+        { sessionId: string },
+        { paid: boolean; kind: string | null; ebookUrl: string | null; receiptUrl: string | null; email: string | null; productKey: string | null }
+      >(this.functions, 'verifyCheckoutSession');
       const { data } = await fn({ sessionId });
 
       if (!data.paid) {
-        Swal.fire({ title: 'Payment not completed', text: 'Your payment was not confirmed. No charge was made.', icon: 'warning' });
+        Swal.fire({ title: 'Paiement non confirmé', text: 'Votre paiement n\'a pas été confirmé. Aucun montant débité.', icon: 'warning' });
         return;
       }
 
-      if (data.kind === 'ebook') {
-        if (data.ebookUrl) {
-          const r = await Swal.fire({
-            title: 'Thank you for your purchase!',
-            text: 'Your e-book is ready. Click below to download it.',
-            icon: 'success',
-            confirmButtonText: 'Download E-Book'
-          });
-          if (r.isConfirmed) window.open(data.ebookUrl, '_blank');
-        } else {
-          Swal.fire({ title: 'Payment received!', text: 'Your e-book will be sent to your email shortly.', icon: 'success' });
-        }
-      } else {
-        Swal.fire({ title: 'Payment received!', text: 'Coach Aymen Othmani will contact you very soon.', icon: 'success' });
+      const receiptLink = data.receiptUrl
+        ? `<a href="${data.receiptUrl}" target="_blank" rel="noopener" class="swal2-confirm swal2-styled" style="display:inline-block;margin:6px">Télécharger la facture</a>`
+        : `<p>La facture sera envoyée sur votre email.</p>`;
+      const ebookLink = data.kind === 'ebook' && data.ebookUrl
+        ? `<a href="${data.ebookUrl}" target="_blank" rel="noopener" class="swal2-confirm swal2-styled" style="display:inline-block;margin:6px">Télécharger l'e-book</a>`
+        : '';
+
+      const r = await Swal.fire({
+        title: 'Paiement reçu !',
+        html: `<div>${receiptLink}${ebookLink}</div><hr><p>Envoyer un message au coach :</p><textarea id="swal-msg" class="swal2-textarea" placeholder="Votre message..."></textarea>`,
+        showCancelButton: true,
+        confirmButtonText: 'Envoyer le message',
+        cancelButtonText: 'Fermer',
+        preConfirm: () => (document.getElementById('swal-msg') as HTMLTextAreaElement)?.value?.trim() || ''
+      });
+
+      if (r.isConfirmed && r.value) {
+        const subject = encodeURIComponent('Message client - ' + (data.productKey ?? 'site'));
+        const body = encodeURIComponent(`${r.value}\n\nEmail: ${data.email ?? ''}\nRéférence: ${sessionId}`);
+        window.location.href = `mailto:${this.CONTACT_EMAIL}?subject=${subject}&body=${body}`;
       }
     } catch (err) {
       console.error('Verify payment error:', err);
-      Swal.fire({ title: 'Payment received', text: 'We are confirming your payment. You will be contacted shortly.', icon: 'info' });
+      Swal.fire({ title: 'Paiement reçu', text: 'Nous confirmons votre paiement. Vous serez contacté très bientôt.', icon: 'info' });
     }
   }
   constructor(

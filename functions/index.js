@@ -39,7 +39,7 @@ const CATALOG = {
   basic:    { productId: 'prod_VZWTDKeSafu5pf', amount: 5000,  name: 'Basic Pack',    kind: 'coaching' },
   advanced: { productId: 'prod_VZrRFgWpy8r5aI', amount: 10000, name: 'Advanced Pack', kind: 'coaching' },
   vip:      { productId: 'prod_VZrUgPpbKOV0Oe', amount: 15000, name: 'VIP Pack',      kind: 'coaching' },
-  test:     { productId: 'prod_VZrWaMkXU8i7MG', amount: 100,   name: 'Test Pack',     kind: 'coaching' },
+  test:     { productId: 'prod_VZrWaMkXU8i7MG', amount: 1000,   name: 'Test Pack',     kind: 'coaching' },
   ebook:    { productId: 'prod_VZrWHnQnW7IZDm', amount: 1500,  name: 'E-Book',        kind: 'ebook' },
 };
 
@@ -128,6 +128,7 @@ exports.createCheckoutSession = onCall(
       payment_intent_data: { metadata: { orderId: docRef.id, productKey, kind: item.kind } },
       success_url: `${origin}/?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/?checkout=cancelled`,
+        adaptive_pricing: { enabled: true },
     });
 
     await docRef.update({ 'payment.stripeSessionId': session.id });
@@ -170,11 +171,16 @@ exports.verifyCheckoutSession = onCall(
     const sessionId = str(request.data?.sessionId, 300);
     if (!sessionId.startsWith('cs_')) throw new HttpsError('invalid-argument', 'Invalid session.');
 
-    const session = await stripe().checkout.sessions.retrieve(sessionId);
+    const session = await stripe().checkout.sessions.retrieve(sessionId, {
+      expand: ['payment_intent.latest_charge'],
+    });
     const paid = session.payment_status === 'paid';
     const kind = session.metadata?.kind || null;
 
     if (paid) await markPaid(session);
+
+    const charge = session.payment_intent?.latest_charge;
+    const receiptUrl = paid ? (charge?.receipt_url || null) : null;
 
     return {
       paid,
@@ -182,6 +188,7 @@ exports.verifyCheckoutSession = onCall(
       productKey: session.metadata?.productKey || null,
       email: session.customer_details?.email || null,
       ebookUrl: paid && kind === 'ebook' ? ebookUrl(session.id) : null,
+      receiptUrl,
     };
   }
 );
