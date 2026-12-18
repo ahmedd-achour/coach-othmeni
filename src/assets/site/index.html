@@ -445,7 +445,7 @@ img,video{max-width:100%}
 
 /* NO CLIENT LOGIN: hide the login button and the login window */
 .cl,#login{display:none!important}
-</style></head>
+.plan:has([data-price="test"]){display:none}.show-test .plan:has([data-price="test"]){display:block}</style></head>
 <body>
 
 <div id="ld"><div class="pn p1"></div><div class="pn p2"></div><div class="ld-smoke s1"></div><div class="ld-smoke s2"></div><div class="ld-floor"></div><div class="ct"><div class="ca-wrap"><div class="ca-img" role="img" aria-label="Carthage Athletica logo"></div></div><div class="nm">Carthage <span class="a">Athletica</span></div><div class="by">by Coach Aymen Othmani</div><div class="tg">Train <i>•</i> Transform <i>•</i> Achieve</div><div class="bar"><i></i></div><div class="ld-txt">Loading...</div></div></div>
@@ -488,7 +488,7 @@ img,video{max-width:100%}
 
 <section id="packages"><div class="w"><h2 data-r>Coaching <span>packages</span></h2><p class="sub" data-r>Monthly packages, billed every month. Cancel anytime.</p>
 <div class="grid">
-<div class="plan" data-r><h3>Basic</h3><div class="price" data-price="basic">$50 <small>ONE-TIME</small></div><ul><li class="s">Personalised training program<small>A training plan built around your level, schedule and goals, updated as you progress.</small></li><li class="s">Client portal access<small>Your own space to see your program, check-ins and progress, anytime.</small></li><li class="w">Progress tracking<small>Log your weight and measurements, and see your results on a clear chart.</small></li></ul><button class="btn b1" type="button" onclick="buy('basic')">Buy now</button></div>
+<div class="plan" data-r><h3>Basic</h3><div class="price" data-price="basic">$50 <small>ONE-TIME</small></div><ul><li class="s">Personalised training program<small>A training plan built around your level, schedule and goals, updated as you progress.</small></li><li class="s">Direct WhatsApp support<small>Message me directly with your questions and updates.</small></li><li class="w">Progress tracking<small>Log your weight and measurements, and see your results on a clear chart.</small></li></ul><button class="btn b1" type="button" onclick="buy('basic')">Buy now</button></div>
 <div class="plan" data-r style="--d:150"><h3>Advanced</h3><div class="price" data-price="advanced">$100 <small>ONE-TIME</small></div><ul><li class="s">Personalised training program<small>A full training plan built around your level, schedule and goals, with regular updates.</small></li><li class="w">Custom nutrition planning<small>A practical meal plan with calories and macros set around your goal and your daily routine.</small></li><li class="w">Body measurement reviews<small>Regular check-ins on weight, chest and waist, so we adjust based on real numbers.</small></li><li class="s">Professional follow-up<small>Direct review of your progress with me, and clear adjustments each time you need them.</small></li></ul><button class="btn b1" type="button" onclick="buy('advanced')">Buy now</button></div>
 <div class="plan" data-r style="--d:300"><span class="tag">Most complete</span><h3>VIP</h3><div class="price" data-price="vip">$150 <small>ONE-TIME</small></div><ul><li class="s">Custom nutrition planning<small>A practical meal plan with calories and macros set around your goal and your daily routine.</small></li><li class="w">Body measurement reviews<small>Regular check-ins on weight, chest and waist, so we adjust based on real numbers.</small></li><li class="s">Professional follow-up<small>Direct review of your progress with me, and clear adjustments each time you need them.</small></li><button class="btn b1" type="button" onclick="buy('vip')">Buy now</button></div>
 </div>
@@ -507,7 +507,7 @@ img,video{max-width:100%}
 <div class="q" data-r><button aria-expanded="false">Is the e-book included in the coaching packages?<b>+</b></button><div class="a"><p>No. The e-book is a separate purchase ($15). It is a one-time purchase, yours to keep, and you can buy it on its own or alongside any package.</p></div></div>
 <div class="q" data-r><button aria-expanded="false">Can I upgrade later?<b>+</b></button><div class="a"><p>Yes. Contact me and you pay only the difference between your current package and the new one.</p></div></div>
 <div class="q" data-r><button aria-expanded="false">Do you offer refunds?<b>+</b></button><div class="a"><p>Refunds are not available once your program has started. If you have an issue with your purchase, contact me and we will find a solution.</p></div></div>
-<div class="q" data-r><button aria-expanded="false">What happens after I buy?<b>+</b></button><div class="a"><p>You receive a confirmation and next steps, then access your client portal.</p></div></div>
+<div class="q" data-r><button aria-expanded="false">What happens after I buy?<b>+</b></button><div class="a"><p>You receive your payment receipt right after checkout. I then send you your package directly on WhatsApp or Instagram, along with your invoice as proof of payment.</p></div></div>
 <div class="q" data-r><button aria-expanded="false">Where are you based?<b>+</b></button><div class="a"><p>Dubai, UAE, coaching clients online.</p></div></div></div></div></section>
 
 <section id="contact"><div class="w"><div class="big" data-r>Let’s build yours</div><div class="box" data-r><input class="f" id="cn" placeholder="Your name"><textarea class="f" id="cm" rows="4" placeholder="Your message"></textarea><button class="btn b1" type="button" onclick="doSend(cn.value, cm.value)">Send message</button></div></div></section>
@@ -608,6 +608,7 @@ if(!RM){
 return function destroy(){alive=false;cancelAnimationFrame(raf);off.forEach(function(f){f()});timers.forEach(clearTimeout);io.disconnect();if(fxEl&&fxEl.parentNode)fxEl.parentNode.removeChild(fxEl);H.classList.remove("ready","mo")};
 }
 
+try{if(new URLSearchParams(parent.location.search).get("stripetest")==="1")document.documentElement.classList.add("show-test")}catch(e){}
 initCoachEffects({prices:PRICES});
 </script>
 <script>
