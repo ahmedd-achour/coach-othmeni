@@ -401,8 +401,13 @@ h1 .fr{background:linear-gradient(90deg,#da0066,#ffffff,#1cdccc,#ffffff,#da0066)
 /* COACH VIDEO v2: vertical phone-format video, fits every phone, tablet and PC */
 #bio .vf{aspect-ratio:9/16!important;width:min(100%,420px,calc(82svh * 9 / 16))!important;max-width:none!important;max-height:none!important;margin:40px auto 0!important}
 #bio .vf video{object-fit:cover;object-position:center center}
-
-
+/* PACKAGES: title stays on top while you read the cards */
+#packages h2{position:sticky;top:78px;z-index:6;padding:12px 0 6px;background:linear-gradient(#040506f5,#040506cc)}
+/* PACKAGES: slide-in once when they reach the screen, then stay still */
+@keyframes pkIn{0%{opacity:0;transform:translateY(70px) rotateX(18deg) scale(.9)}65%{opacity:1}100%{opacity:1;transform:none}}
+#packages .plan,#packages .book{opacity:0}
+#packages .plan.pk-in,#packages .book.pk-in{animation:pkIn 1s var(--e) both!important}
+#packages .plan.pk-done,#packages .book.pk-done{animation:none!important;opacity:1!important}
 
 
 
@@ -437,6 +442,9 @@ img,video{max-width:100%}
 @media (orientation:landscape) and (max-height:500px){
   #bio .vf{width:min(92%,calc(90vh * 9 / 16))!important}
 }
+
+/* NO CLIENT LOGIN: hide the login button and the login window */
+.cl,#login{display:none!important}
 </style></head>
 <body>
 
@@ -480,10 +488,12 @@ img,video{max-width:100%}
 
 <section id="packages"><div class="w"><h2 data-r>Coaching <span>packages</span></h2><p class="sub" data-r>Monthly packages, billed every month. Cancel anytime.</p>
 <div class="grid">
-<div class="plan" data-r><h3>Basic</h3><div class="price" data-price="basic">$50 <small>/MONTH</small></div><ul><li class="s">Personalised training program<small>A training plan built around your level, schedule and goals, updated as you progress.</small></li><li class="s">Client portal access<small>Your own space to see your program, check-ins and progress, anytime.</small></li><li class="w">Progress tracking<small>Log your weight and measurements, and see your results on a clear chart.</small></li></ul><button class="btn b1" type="button" onclick="buy('basic')">Buy now</button></div>
-<div class="plan" data-r style="--d:150"><h3>Advanced</h3><div class="price" data-price="advanced">$100 <small>/MONTH</small></div><ul><li class="s">Personalised training program<small>A full training plan built around your level, schedule and goals, with regular updates.</small></li><li class="w">Custom nutrition planning<small>A practical meal plan with calories and macros set around your goal and your daily routine.</small></li><li class="w">Body measurement reviews<small>Regular check-ins on weight, chest and waist, so we adjust based on real numbers.</small></li><li class="s">Professional follow-up<small>Direct review of your progress with me, and clear adjustments each time you need them.</small></li></ul><button class="btn b1" type="button" onclick="buy('advanced')">Buy now</button></div>
-<div class="plan" data-r style="--d:300"><span class="tag">Most complete</span><h3>VIP</h3><div class="price" data-price="vip">$150 <small>ONE-TIME</small></div><ul><li class="s">Custom nutrition planning<small>A practical meal plan with calories and macros set around your goal and your daily routine.</small></li><li class="w">Body measurement reviews<small>Regular check-ins on weight, chest and waist, so we adjust based on real numbers.</small></li><li class="s">Professional follow-up<small>Direct review of your progress with me, and clear adjustments each time you need them.</small></li><button class="btn b1" type="button" onclick="buy('vip')">Buy now</button></div>
-</div><p class="note" id="bn"></p><div class="book" data-r><span class="tag">New</span><div><h3>Weight Loss Secrets</h3><p>A practical e-book with 15 essential tips to help you lose weight and keep it off.</p><ul><li>Simple habits that support fat loss</li><li>How to build meals you can keep up with</li><li>Common mistakes that slow your progress</li><li>How to stay consistent when motivation drops</li></ul></div><div class="book-buy"><div class="price" data-price="book">$15 <small>E-BOOK</small></div><button class="btn b1" type="button" onclick="buy('book')">Buy now</button></div></div>
+<div class="plan" data-r><h3>Basic</h3><div class="price" data-price="basic">AED 185 <small>ONE-TIME</small></div><ul><li class="s">Personalised training program<small>A training plan built around your level, schedule and goals, updated as you progress.</small></li><li class="s">Client portal access<small>Your own space to see your program, check-ins and progress, anytime.</small></li><li class="w">Progress tracking<small>Log your weight and measurements, and see your results on a clear chart.</small></li></ul><button class="btn b1" type="button" onclick="buy('basic')">Buy now</button></div>
+<div class="plan" data-r style="--d:150"><h3>Advanced</h3><div class="price" data-price="advanced">AED 370 <small>ONE-TIME</small></div><ul><li class="s">Personalised training program<small>A full training plan built around your level, schedule and goals, with regular updates.</small></li><li class="w">Custom nutrition planning<small>A practical meal plan with calories and macros set around your goal and your daily routine.</small></li><li class="w">Body measurement reviews<small>Regular check-ins on weight, chest and waist, so we adjust based on real numbers.</small></li><li class="s">Professional follow-up<small>Direct review of your progress with me, and clear adjustments each time you need them.</small></li></ul><button class="btn b1" type="button" onclick="buy('advanced')">Buy now</button></div>
+<div class="plan" data-r style="--d:300"><span class="tag">Most complete</span><h3>VIP</h3><div class="price" data-price="vip">AED 550 <small>ONE-TIME</small></div><ul><li class="s">Custom nutrition planning<small>A practical meal plan with calories and macros set around your goal and your daily routine.</small></li><li class="w">Body measurement reviews<small>Regular check-ins on weight, chest and waist, so we adjust based on real numbers.</small></li><li class="s">Professional follow-up<small>Direct review of your progress with me, and clear adjustments each time you need them.</small></li><button class="btn b1" type="button" onclick="buy('vip')">Buy now</button></div>
+</div>
+<div class="plan" data-r style="--d:450"><span class="tag">Internal</span><h3>Test</h3><div class="price" data-price="test">$10 <small>TEST</small></div><ul><li class="s">Internal test of the full checkout flow<small>Only for testing payment and receipts. Not for clients.</small></li></ul><button class="btn b1" type="button" onclick="buy('test')">Test checkout</button></div>
+<p class="note" id="bn"></p><div class="book" data-r><span class="tag">New</span><div><h3>Weight Loss Secrets</h3><p>A practical e-book with 15 essential tips to help you lose weight and keep it off.</p><ul><li>Simple habits that support fat loss</li><li>How to build meals you can keep up with</li><li>Common mistakes that slow your progress</li><li>How to stay consistent when motivation drops</li></ul></div><div class="book-buy"><div class="price" data-price="book">AED 55 <small>E-BOOK</small></div><button class="btn b1" type="button" onclick="buy('book')">Buy now</button></div></div>
 </div></section>
 
 <section id="results"><div class="w"><h2 data-r>Real <span>transformations</span></h2><p class="sub" data-r>Drag the slider to compare. Add only real client photos, with each client’s permission.</p><div class="grid" id="bag"></div></div></section>
@@ -622,4 +632,46 @@ initCoachEffects({prices:PRICES});
  addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
 })();
 </script>
+<script>
+/* PACKAGES: cards grow and sharpen as they come into the middle of the screen while scrolling */
+(function(){
+ var cards=[].slice.call(document.querySelectorAll('#packages .plan, #packages .book'));
+ if(!cards.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ function upd(){
+  var vh=innerHeight;
+  cards.forEach(function(c){
+   var r=c.getBoundingClientRect();
+   var p=Math.max(0,Math.min(1,(vh*.92-r.top)/(vh*.55)));
+   var e=1-Math.pow(1-p,3);
+   c.style.scale=(.82+.18*e).toFixed(3);
+   c.style.opacity=(.25+.75*e).toFixed(3);
+   c.style.filter='blur('+((1-e)*6).toFixed(1)+'px)';
+  });
+ }
+ addEventListener('scroll',upd,{passive:true});
+ addEventListener('resize',upd);
+ upd();
+})();
+</script>
+<script>
+/* PACKAGES: animate once when visible, then stop moving */
+(function(){
+ var els=[].slice.call(document.querySelectorAll('#packages .plan, #packages .book'));
+ if(!els.length)return;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(function(e){e.classList.add('pk-done')});return;}
+ els.forEach(function(el){el.addEventListener('animationend',function(){el.classList.add('pk-done')})});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  var i=els.indexOf(e.target);
+  e.target.style.animationDelay=((i%3)*120)+'ms';
+  e.target.classList.add('pk-in');
+  io.unobserve(e.target);
+ })},{threshold:.25});
+ els.forEach(function(el){io.observe(el)});
+})();
+</script>
+
+
+
+
 </body></html>
