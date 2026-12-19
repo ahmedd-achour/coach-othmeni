@@ -457,7 +457,7 @@ img,video{max-width:100%}
 
 <header id="hero"><div class="gf"></div><canvas id="cv" aria-hidden="true"></canvas>
 
-<div class="wt" data-h style="--d:700" aria-hidden="true"><div class="wh"><span>Sample journey</span><b>12 weeks</b></div><div class="wn"><span id="kg">92.0</span><small>KG</small></div><svg class="wc" viewBox="0 0 220 70"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#19e6d4"/><stop offset="1" stop-color="#ff5fa8"/></linearGradient></defs><path class="wl" pathLength="1" d="M4 8C40 12 55 24 85 30S140 44 170 52 205 60 214 62"/><circle class="wd2" cx="214" cy="62" r="4.5"/></svg><span class="wp">−17.0 KG</span></div>
+<div class="wt" data-h style="--d:700" aria-hidden="true"><div class="wh"><span>Sample journey</span></div><div class="wn"><span id="kg">100.0</span><small>KG</small></div><svg class="wc" viewBox="0 0 220 70"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#19e6d4"/><stop offset="1" stop-color="#ff5fa8"/></linearGradient></defs><path class="wl" pathLength="1" d="M4 8C40 12 55 24 85 30S140 44 170 52 205 60 214 62"/><circle class="wd2" cx="214" cy="62" r="4.5"/></svg><span class="wp">−45.0 KG</span></div>
 <div class="hw"><p class="eb" data-h>Weight loss coaching · Dubai</p>
 <h1 id="h1"><span class="ln"><span>Discipline</span></span><span class="ln"><span>Builds</span></span><span class="ln"><span class="fr">Freedom</span></span></h1>
 <p class="lead fw2" data-hl="in-person coaching" data-h style="--d:300">In-person coaching across Dubai. Train with Coach Aymen at Oxygen Al Khawaneej, 7 Wellness Al Quoz, Elite Club Silicon Oasis and District 1 Community, with science-based training and smart nutrition built around you.</p>
@@ -560,11 +560,11 @@ var fw=$("#fw"),W=[];if(fw){var hl=(fw.dataset.hl||"").toLowerCase(),txt=fw.text
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add("on");if(t.dataset.n)count(t);io.unobserve(t)}})},{threshold:.12});
 A("[data-r],.it,.cd b").forEach(function(e){io.observe(e)});
 if(RM){W.forEach(function(w){w.classList.add("on")});A("[data-n]").forEach(function(e){e.textContent=e.dataset.n+e.dataset.s})}
-function kg(){var e=$("#kg");if(!e)return;var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/3200);e.textContent=(92-17*(1-Math.pow(1-p,3))).toFixed(1);if(p<1&&alive)requestAnimationFrame(f)})(t0)}
+function kg(){var e=$("#kg");if(!e)return;var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/3200);e.textContent=(100-45*(1-Math.pow(1-p,3))).toFixed(1);if(p<1&&alive)requestAnimationFrame(f)})(t0)}
 /* loader */
 (function(){var ld=$("#ld");if(!ld)return;
  function done(){ld.classList.add("go");H.classList.add("ready");after(kg,1300);A(".hs [data-n]").forEach(function(e){after(function(){count(e)},900)});after(function(){ld.style.display="none"},1300)}
- if(RM){ld.style.display="none";H.classList.add("ready");var k0=$("#kg");if(k0)k0.textContent="75.0";return}
+ if(RM){ld.style.display="none";H.classList.add("ready");var k0=$("#kg");if(k0)k0.textContent="55.0";return}
  var t0=performance.now(),D0=1900;(function f(t){if(!alive)return;var p=Math.min(1,(t-t0)/D0);ld.style.setProperty("--p",Math.round(p*100));if(p<1)requestAnimationFrame(f);else after(done,250)})(t0)})();
 /* bio video */
 var bv=$("#bv"),sn=$("#snd"),vf=$(".vf");
@@ -681,4 +681,51 @@ initCoachEffects({prices:PRICES});
 
 
 
-</body></html>
+<style>
+#cai-intro{position:fixed;inset:0;z-index:2147483000;background:#06090b;transition:opacity .6s ease}
+#cai-intro.out{opacity:0;pointer-events:none}
+#cai-intro video{width:100%;height:100%;object-fit:cover;background:#06090b}
+#cai-intro .cai-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,9,11,.8),rgba(6,9,11,0) 45%);pointer-events:none}
+#cai-intro .cai-brand{position:absolute;top:22px;left:22px;font:700 13px/1 sans-serif;letter-spacing:.22em;color:#5eead4;text-transform:uppercase}
+#cai-intro button{font-family:inherit;cursor:pointer;border:0}
+#cai-intro .cai-skip{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.12);color:#e7eeee;padding:9px 16px;border-radius:999px;font-size:13px;letter-spacing:.08em}
+#cai-intro .cai-snd{position:absolute;top:60px;right:16px;background:rgba(217,87,138,.9);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;letter-spacing:.08em}
+#cai-intro .cai-hw{position:absolute;left:var(--hx,50%);top:var(--hy,50%);transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:16px;transition:opacity .5s ease,transform .5s ease}
+#cai-intro .cai-hw.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#cai-intro .cai-hand{width:116px;height:116px;border-radius:50%;background:rgba(94,234,212,.18);border:2px solid #5eead4;font-size:52px;line-height:1;color:#fff;box-shadow:0 0 36px rgba(94,234,212,.5);animation:caiPulse 1.6s infinite}
+#cai-intro .cai-hand.done{background:#5eead4;animation:none;transform:scale(1.12);transition:transform .25s ease}
+#cai-intro .cai-hint{font:800 13px/1 sans-serif;letter-spacing:.28em;color:#fff;text-shadow:0 2px 12px #000;text-align:center;white-space:nowrap}
+@keyframes caiPulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.6)}100%{box-shadow:0 0 0 38px rgba(94,234,212,0)}}
+</style><div id="cai-intro"><video id="cai-video" muted playsinline preload="auto"></video><div class="cai-shade"></div><div class="cai-brand">Carthage Athletica</div><button class="cai-skip" id="cai-skip" type="button">SKIP</button><button class="cai-snd" id="cai-snd" type="button">SOUND ON</button><div class="cai-hw" id="cai-hw"><button class="cai-hand" id="cai-hand" type="button" aria-label="Shake hands">&#129309;</button><div class="cai-hint" id="cai-hint">TAP TO SHAKE HANDS</div></div></div><script>
+(function(){
+var VIDEO='loader-coach.mp4', HAND_AT=10, KEY='caIntroSeen';
+var o=document.getElementById('cai-intro'); if(!o) return;
+try{ if(sessionStorage.getItem(KEY)){ o.remove(); return; } }catch(e){}
+var v=document.getElementById('cai-video'), hw=document.getElementById('cai-hw'), hand=document.getElementById('cai-hand'),
+    hint=document.getElementById('cai-hint'), skip=document.getElementById('cai-skip'), snd=document.getElementById('cai-snd');
+document.documentElement.style.overflow='hidden';
+function close(save){
+  if(save){ try{ sessionStorage.setItem(KEY,'1'); }catch(e){} }
+  document.documentElement.style.overflow='';
+  o.classList.add('out'); try{ v.pause(); }catch(e){}
+  setTimeout(function(){ o.remove(); },700);
+}
+function showHand(){ hw.classList.add('on'); }
+var shaken=false;
+v.addEventListener('error',function(){ close(false); });
+v.addEventListener('timeupdate',function(){ if(v.currentTime>=HAND_AT) showHand(); });
+v.addEventListener('ended',function(){ showHand(); });
+snd.addEventListener('click',function(){ v.muted=false; v.currentTime=0; var p=v.play(); if(p&&p.catch)p.catch(function(){}); snd.style.display='none'; });
+hand.addEventListener('click',function(){
+  if(shaken) return; shaken=true;
+  try{ if(navigator.vibrate) navigator.vibrate([40,30,60]); }catch(e){}
+  hand.classList.add('done'); hint.textContent='WELCOME TO THE TEAM';
+  try{ v.muted=false; v.play(); }catch(e){}
+  setTimeout(function(){ close(true); },1600);
+});
+skip.addEventListener('click',function(){ close(true); });
+setTimeout(function(){ if(v.readyState<2) close(false); },8000);
+v.src=VIDEO; v.load();
+var pp=v.play(); if(pp&&pp.catch)pp.catch(function(){});
+})();
+</script></body></html>
