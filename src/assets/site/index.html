@@ -548,6 +548,11 @@ on(window,"resize",function(){if(innerWidth>900)menu(false)});
 /* before / after cards */
 (function(){var bag=$("#bag");if(!bag)return;var h="";for(var i=0;i<3;i++)h+='<div data-r style="--d:'+i*130+'"><div class="ba"><div class="im bf">Add real BEFORE photo</div><div class="im af">Add real AFTER photo</div><span class="lb" style="left:12px">BEFORE</span><span class="lb" style="right:12px">AFTER</span><div class="ln2"></div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div><div class="up"><label>Before<input type="file" accept="image/*" data-s=".bf"></label><label>After<input type="file" accept="image/*" data-s=".af"></label></div></div>';
 bag.innerHTML=h;
+A(".ba",bag).forEach(function(b){b.style.aspectRatio="9/16";b.style.height="auto"});
+var PH=[["client1-before.jpg","client1-after.jpeg"],["client2-before.jpg","client2-after.jpg"],["client3-before.jpg","client3-after.jpg"]];
+A(".ba",bag).forEach(function(b,i){var p=PH[i];if(!p)return;
+[".bf",".af"].forEach(function(sel,k){var t=$(sel,b);t.style.backgroundImage="url("+p[k]+")";t.style.backgroundSize="cover";t.style.backgroundPosition="center center";t.style.backgroundRepeat="no-repeat";t.textContent=""});
+var u=b.parentNode.querySelector(".up");if(u)u.style.display="none"});
 A(".ba",bag).forEach(function(b){var r=$("input",b),a=$(".af",b),l=$(".ln2",b);on(r,"input",function(){a.style.clipPath="inset(0 0 0 "+r.value+"%)";l.style.left=r.value+"%"})});
 A(".up input",bag).forEach(function(f){on(f,"change",function(){var x=f.files[0];if(!x)return;var t=$(f.dataset.s,f.closest(".up").previousElementSibling);t.style.backgroundImage="url("+URL.createObjectURL(x)+")";t.textContent=""})})})();
 /* faq */
