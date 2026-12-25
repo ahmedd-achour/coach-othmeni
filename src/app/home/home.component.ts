@@ -36,6 +36,7 @@ export interface FormData {
   name: string;
   email: string;
   phone: string;
+  instagram: string;
 
   height: number | null;
   weight: number | null;
@@ -248,6 +249,7 @@ formData: FormData = {
   name: '',
   email: '',
   phone: '',
+  instagram: '',
 
   height: null,
   weight: null,
@@ -340,6 +342,8 @@ openApp(): void {
     email: this.formData.email.trim().toLowerCase(),
 
     phone: this.formData.phone.trim(),
+
+    instagram: (this.formData.instagram || '').trim().slice(0, 100),
 
     country: this.formData.country.trim()
 
@@ -729,6 +733,7 @@ this.formData = {
   name: '',
   email: '',
   phone: '',
+  instagram: '',
 
   height: null,
   weight: null,

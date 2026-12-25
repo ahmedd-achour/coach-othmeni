@@ -26,6 +26,12 @@
           </div>
         </div>
         <div class="field-row">
+          <div class="field" style="grid-column:1/-1">
+            <label>Instagram <span style="opacity:.6;font-weight:400">(optional)</span></label>
+            <input type="text" [(ngModel)]="formData.instagram" name="instagram" placeholder="Instagram username or profile link (optional)" maxlength="100">
+          </div>
+        </div>
+        <div class="field-row">
           <div class="field">
             <label>Age <span class="req">*</span></label>
             <input type="number" [(ngModel)]="formData.age" name="age" placeholder="25" required>

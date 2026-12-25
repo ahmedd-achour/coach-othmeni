@@ -88,6 +88,7 @@ exports.createCheckoutSession = onCall(
           name: str(profile.name, 200),
           email,
           phone: str(profile.phone, 50),
+          instagram: str(profile.instagram, 100),
           country: str(profile.country, 100),
         },
         physical_metrics: {
