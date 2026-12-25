@@ -405,3 +405,17 @@ footer h3{color:#fff;margin-bottom:10px}
   .ribbon-inner{animation:none}
   .reveal{animation:none}
 }
+
+/* CTA effect: teal / pink / white */
+.cta-fx{position:relative;overflow:hidden;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.35);border:0;background:linear-gradient(110deg,#19e6d4,#ff5fa8,#19e6d4);background-size:220% 100%;box-shadow:0 0 22px rgba(25,230,212,.35),0 0 22px rgba(255,95,168,.3);animation:ctaMove 4s linear infinite;transition:transform .2s ease}
+.cta-fx::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:ctaShine 2.8s ease-in-out infinite;pointer-events:none}
+.cta-fx:hover:not(:disabled){transform:translateY(-2px)}
+.cta-fx:disabled{opacity:.55;animation:none;filter:saturate(.7)}
+.cta-fx:disabled::after{display:none}
+@keyframes ctaMove{0%{background-position:0 0}100%{background-position:220% 0}}
+@keyframes ctaShine{0%{left:-60%}60%,100%{left:130%}}
+
+
+/* unified field focus */
+.field input,.field select{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.field input:focus,.field select:focus{outline:none;border-color:#19e6d4;background:rgba(25,230,212,.04);box-shadow:0 0 0 3px rgba(25,230,212,.15),0 0 18px rgba(25,230,212,.2)}
