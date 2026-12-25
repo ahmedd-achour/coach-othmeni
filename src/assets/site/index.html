@@ -445,7 +445,14 @@ img,video{max-width:100%}
 
 /* NO CLIENT LOGIN: hide the login button and the login window */
 .cl,#login{display:none!important}
-.plan:has([data-price="test"]){display:none}.show-test .plan:has([data-price="test"]){display:block}</style></head>
+.plan:has([data-price="test"]){display:none}.show-test .plan:has([data-price="test"]){display:block}</style><style>#ld{display:none!important}</style><style>/* logo-only loader */
+html body #ld{display:block!important;background:#050607!important}
+html body #ld .pn,html body #ld .ld-smoke,html body #ld .ld-floor,html body #ld .nm,html body #ld .by,html body #ld .tg,html body #ld .ld-txt,html body #ld .bar{display:none!important}
+html body #ld .ct{display:grid!important;place-content:center!important;gap:0!important;background:none!important}
+html body #ld .ca-wrap{width:min(72vw,440px)!important;aspect-ratio:900/507!important;margin:0!important;background:url("loader-logo.png") center/contain no-repeat!important;animation:caiLogo 2.2s ease-in-out infinite!important}
+html body #ld .ca-wrap>div,html body #ld .ca-img{display:none!important}
+@keyframes caiLogo{0%,100%{opacity:.75;filter:drop-shadow(0 0 10px rgba(25,230,212,.35))}50%{opacity:1;filter:drop-shadow(0 0 26px rgba(255,95,168,.55))}}
+</style></head>
 <body>
 
 <div id="ld"><div class="pn p1"></div><div class="pn p2"></div><div class="ld-smoke s1"></div><div class="ld-smoke s2"></div><div class="ld-floor"></div><div class="ct"><div class="ca-wrap"><div class="ca-img" role="img" aria-label="Carthage Athletica logo"></div></div><div class="nm">Carthage <span class="a">Athletica</span></div><div class="by">by Coach Aymen Othmani</div><div class="tg">Train <i>•</i> Transform <i>•</i> Achieve</div><div class="bar"><i></i></div><div class="ld-txt">Loading...</div></div></div>
@@ -486,11 +493,11 @@ img,video{max-width:100%}
 
 
 
-<section id="packages"><div class="w"><h2 data-r>Coaching <span>packages</span></h2><p class="sub" data-r>Monthly packages, billed every month. Cancel anytime.</p>
+<section id="packages"><div class="w"><h2 data-r>Coaching <span>packages</span></h2><p class="sub" data-r>One-time packages. Pay once, no subscription.</p>
 <div class="grid">
-<div class="plan" data-r><h3>Basic</h3><div class="price" data-price="basic">$50 <small>ONE-TIME</small></div><ul><li class="s">Personalised training program<small>A training plan built around your level, schedule and goals, updated as you progress.</small></li><li class="s">Direct WhatsApp support<small>Message me directly with your questions and updates.</small></li><li class="w">Progress tracking<small>Log your weight and measurements, and see your results on a clear chart.</small></li></ul><button class="btn b1" type="button" onclick="buy('basic')">Buy now</button></div>
-<div class="plan" data-r style="--d:150"><h3>Advanced</h3><div class="price" data-price="advanced">$100 <small>ONE-TIME</small></div><ul><li class="s">Personalised training program<small>A full training plan built around your level, schedule and goals, with regular updates.</small></li><li class="w">Custom nutrition planning<small>A practical meal plan with calories and macros set around your goal and your daily routine.</small></li><li class="w">Body measurement reviews<small>Regular check-ins on weight, chest and waist, so we adjust based on real numbers.</small></li><li class="s">Professional follow-up<small>Direct review of your progress with me, and clear adjustments each time you need them.</small></li></ul><button class="btn b1" type="button" onclick="buy('advanced')">Buy now</button></div>
-<div class="plan" data-r style="--d:300"><span class="tag">Most complete</span><h3>VIP</h3><div class="price" data-price="vip">$150 <small>ONE-TIME</small></div><ul><li class="s">Custom nutrition planning<small>A practical meal plan with calories and macros set around your goal and your daily routine.</small></li><li class="w">Body measurement reviews<small>Regular check-ins on weight, chest and waist, so we adjust based on real numbers.</small></li><li class="s">Professional follow-up<small>Direct review of your progress with me, and clear adjustments each time you need them.</small></li><button class="btn b1" type="button" onclick="buy('vip')">Buy now</button></div>
+<div class="plan" data-r><h3>Basic</h3><div class="price" data-price="basic">$50 <small>ONE-TIME</small></div><ul><li class="s">Ready-made training program<small>A proven weight loss plan you can follow at the gym or at home.</small></li><li class="s">General nutrition guide<small>Simple meal guidelines and food tips that work for most people.</small></li><li class="w">Delivered on WhatsApp or Instagram<small>You receive your pack directly after payment.</small></li></ul><button class="btn b1" type="button" onclick="buy('basic')">Buy now</button></div>
+<div class="plan" data-r style="--d:150"><h3>Advanced</h3><div class="price" data-price="advanced">$100 <small>ONE-TIME</small></div><ul><li class="s">Personalised training program<small>Built around your level, schedule and goals.</small></li><li class="w">Personalised nutrition plan<small>Calories and macros set for your case, not a generic template.</small></li><li class="w">Weekly follow-up<small>A check-in once a week for 4 weeks on WhatsApp or Instagram, with adjustments to your plan.</small></li></ul><button class="btn b1" type="button" onclick="buy('advanced')">Buy now</button></div>
+<div class="plan" data-r style="--d:300"><span class="tag">Most complete</span><h3>VIP</h3><div class="price" data-price="vip">$150 <small>ONE-TIME</small></div><ul><li class="s">Fully personalised training program<small>Detailed plan adapted to your body, level, schedule and limitations.</small></li><li class="w">Fully personalised nutrition plan<small>Calories, macros and meal structure tailored to your routine and food preferences.</small></li><li class="s">Daily follow-up<small>Daily contact for 30 days on WhatsApp or Instagram for questions, support and quick adjustments.</small></li><li class="w">Body measurement reviews<small>Regular check-ins on weight, chest and waist, so we adjust based on real numbers.</small></li><button class="btn b1" type="button" onclick="buy('vip')">Buy now</button></div>
 </div>
 <div class="plan" data-r style="--d:450"><span class="tag">Internal</span><h3>Test</h3><div class="price" data-price="test">$10 <small>TEST</small></div><ul><li class="s">Internal test of the full checkout flow<small>Only for testing payment and receipts. Not for clients.</small></li></ul><button class="btn b1" type="button" onclick="buy('test')">Test checkout</button></div>
 <p class="note" id="bn"></p><div class="book" data-r><span class="tag">New</span><div><h3>Weight Loss Secrets</h3><p>A practical e-book with 15 essential tips to help you lose weight and keep it off.</p><ul><li>Simple habits that support fat loss</li><li>How to build meals you can keep up with</li><li>Common mistakes that slow your progress</li><li>How to stay consistent when motivation drops</li></ul></div><div class="book-buy"><div class="price" data-price="book">$15 <small>E-BOOK</small></div><button class="btn b1" type="button" onclick="buy('book')">Buy now</button></div></div>
@@ -570,7 +577,7 @@ function kg(){var e=$("#kg");if(!e)return;var t0=performance.now();(function f(t
 (function(){var ld=$("#ld");if(!ld)return;
  function done(){ld.classList.add("go");H.classList.add("ready");after(kg,1300);A(".hs [data-n]").forEach(function(e){after(function(){count(e)},900)});after(function(){ld.style.display="none"},1300)}
  if(RM){ld.style.display="none";H.classList.add("ready");var k0=$("#kg");if(k0)k0.textContent="55.0";return}
- var t0=performance.now(),D0=1900;(function f(t){if(!alive)return;var p=Math.min(1,(t-t0)/D0);ld.style.setProperty("--p",Math.round(p*100));if(p<1)requestAnimationFrame(f);else after(done,250)})(t0)})();
+ var t0=performance.now(),D0=1;(function f(t){if(!alive)return;var p=Math.min(1,(t-t0)/D0);ld.style.setProperty("--p",Math.round(p*100));if(p<1)requestAnimationFrame(f);else (function w(n){if(window.caIntroDone||!document.getElementById("cai-intro")||n>300)done();else after(function(){w(n+1)},100)})(0)})(t0)})();
 /* bio video */
 var bv=$("#bv"),sn=$("#snd"),vf=$(".vf");
 if(bv){bv.muted=true;bv.defaultMuted=true;bv.playsInline=true;
@@ -709,7 +716,7 @@ try{ if(sessionStorage.getItem(KEY)){ o.remove(); return; } }catch(e){}
 var v=document.getElementById('cai-video'), hw=document.getElementById('cai-hw'), hand=document.getElementById('cai-hand'),
     hint=document.getElementById('cai-hint'), skip=document.getElementById('cai-skip'), snd=document.getElementById('cai-snd');
 document.documentElement.style.overflow='hidden';
-function close(save){
+function close(save){window.caIntroDone=true;
   if(save){ try{ sessionStorage.setItem(KEY,'1'); }catch(e){} }
   document.documentElement.style.overflow='';
   o.classList.add('out'); try{ v.pause(); }catch(e){}
