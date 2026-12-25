@@ -509,13 +509,13 @@ openApp(): void {
       const receiptLink = data.receiptUrl
         ? `<a href="${data.receiptUrl}" target="_blank" rel="noopener" class="swal2-confirm swal2-styled" style="display:inline-block;margin:6px">Télécharger la facture</a>`
         : `<p>La facture sera envoyée sur votre email.</p>`;
-      const ebookLink = data.kind === 'ebook' && data.ebookUrl
+      const ebookLink = false
         ? `<a href="${data.ebookUrl}" target="_blank" rel="noopener" class="swal2-confirm swal2-styled" style="display:inline-block;margin:6px">Télécharger l'e-book</a>`
         : '';
 
       const r = await Swal.fire({
         title: 'Paiement reçu !',
-        html: `<div>${receiptLink}${ebookLink}</div><hr><p>Envoyer un message au coach :</p><textarea id="swal-msg" class="swal2-textarea" placeholder="Votre message..."></textarea>`,
+        html: `<div>${receiptLink}${ebookLink}</div><hr><p>Pour recevoir votre commande, écrivez votre WhatsApp ou votre Instagram :</p><textarea id="swal-msg" class="swal2-textarea" placeholder="Ex: +971... ou @votre_instagram"></textarea>`,
         showCancelButton: true,
         confirmButtonText: 'Envoyer le message',
         cancelButtonText: 'Fermer',
