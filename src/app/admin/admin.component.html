@@ -98,6 +98,43 @@
 
     <!-- Biometric Insights & Geographical Database Intelligence -->
     <section class="insights-section">
+<!-- WEBSITE VISITORS -->
+<section class="vz-wrap" *ngIf="vz || vzError">
+  <div class="vz-head">
+    <h3 class="vz-title">Website Visitors</h3>
+    <button type="button" class="vz-btn" (click)="refreshVisitors()">Refresh</button>
+  </div>
+  <p class="vz-note" *ngIf="vzError">{{ vzError }}</p>
+  <ng-container *ngIf="vz">
+    <div class="vz-grid">
+      <div class="vz-card"><span>Today</span><b>{{ vz.today.visitors }}</b><small>{{ vz.today.visits }} visits</small></div>
+      <div class="vz-card"><span>Last 7 days</span><b>{{ vz.last7.visitors }}</b><small>{{ vz.last7.visits }} visits</small></div>
+      <div class="vz-card"><span>Last 30 days</span><b>{{ vz.last30.visitors }}</b><small>{{ vz.last30.visits }} visits</small></div>
+      <div class="vz-card"><span>All time</span><b>{{ vz.total }}</b><small>total visits</small></div>
+    </div>
+    <div class="vz-cols">
+      <div class="vz-panel">
+        <h4>Last 7 days</h4>
+        <div class="vz-bars">
+          <div class="vz-bar" *ngFor="let d of vz.days">
+            <em>{{ d.n }}</em>
+            <i [style.height.%]="d.pct"></i>
+            <span>{{ d.label }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="vz-panel">
+        <h4>Traffic sources (30 days)</h4>
+        <div class="vz-src" *ngFor="let s of vz.sources">
+          <div class="vz-src-top"><span>{{ s.name }}</span><b>{{ s.visits }}</b></div>
+          <div class="vz-track"><div class="vz-fill" [style.width.%]="s.pct"></div></div>
+        </div>
+        <p class="vz-note" *ngIf="!vz.sources.length">No visits yet. Counting started today.</p>
+      </div>
+    </div>
+  </ng-container>
+</section>
+
       <h2 class="section-title">Deep Database Intelligence</h2>
       <div class="insights-grid">
         <div class="insight-card">

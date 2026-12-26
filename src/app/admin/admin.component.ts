@@ -1,10 +1,11 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Firestore, collection, collectionData, query, doc, updateDoc } from '@angular/fire/firestore';
+import { Firestore, collection, collectionData, query, doc, updateDoc, where, orderBy, limit, getDocs, Timestamp, getCountFromServer } from '@angular/fire/firestore';
 import { Observable, Subscription } from 'rxjs';
 import { Chart, registerables } from 'chart.js';
 import { getFunctions, httpsCallable } from 'firebase/functions';
+import { getAuth, onAuthStateChanged } from 'firebase/auth';
 
 Chart.register(...registerables);
 
@@ -166,9 +167,98 @@ export class AdminComponent implements OnInit, OnDestroy {
   private paymentChart!: Chart;
   private tierRevenueChart!: Chart;
 
+    // ===== Website visitors =====
+  vz: any = null;
+  vzError = '';
+  private vzLoading = false;
+
+  private startVisitors() {
+    try {
+      this.loadVisitors();
+    } catch (e) {
+      console.error('Visitors auth error', e);
+    }
+  }
+
+  refreshVisitors() { this.loadVisitors(); }
+
+  private async loadVisitors() {
+    if (this.vzLoading) return;
+    this.vzLoading = true;
+    try {
+      const startToday = new Date(); startToday.setHours(0, 0, 0, 0);
+      const d7 = new Date(startToday); d7.setDate(d7.getDate() - 6);
+      const d30 = new Date(startToday); d30.setDate(d30.getDate() - 29);
+
+      const snap = await getDocs(query(
+        collection(this.firestore, 'visits'),
+        where('ts', '>=', Timestamp.fromDate(d30)),
+        orderBy('ts', 'desc'),
+        limit(10000)
+      ));
+      const rows: { t: Date; vid: string; src: string }[] = [];
+      snap.forEach((d) => {
+        const x: any = d.data();
+        const t = x.ts && x.ts.toDate ? x.ts.toDate() : null;
+        if (t) rows.push({ t, vid: String(x.vid || ''), src: String(x.src || 'direct') });
+      });
+
+      const agg = (from: Date) => {
+        const set = new Set<string>();
+        let visits = 0;
+        for (const r of rows) { if (r.t >= from) { visits++; set.add(r.vid); } }
+        return { visitors: set.size, visits };
+      };
+
+      const bySrc: { [k: string]: { v: Set<string>; n: number } } = {};
+      for (const r of rows) {
+        if (!bySrc[r.src]) bySrc[r.src] = { v: new Set<string>(), n: 0 };
+        bySrc[r.src].v.add(r.vid);
+        bySrc[r.src].n++;
+      }
+      const srcList = Object.keys(bySrc)
+        .map((k) => ({ name: k, visitors: bySrc[k].v.size, visits: bySrc[k].n, pct: 0 }))
+        .sort((a, b) => b.visits - a.visits)
+        .slice(0, 8);
+      const maxS = srcList.length ? srcList[0].visits : 1;
+      srcList.forEach((s) => { s.pct = Math.max(4, Math.round((s.visits * 100) / maxS)); });
+
+      const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const days: { label: string; n: number; pct: number }[] = [];
+      for (let i = 0; i < 7; i++) {
+        const a = new Date(d7); a.setDate(d7.getDate() + i);
+        const b = new Date(a); b.setDate(a.getDate() + 1);
+        let n = 0;
+        for (const r of rows) { if (r.t >= a && r.t < b) n++; }
+        days.push({ label: names[a.getDay()], n, pct: 0 });
+      }
+      const maxD = Math.max(1, ...days.map((d) => d.n));
+      days.forEach((d) => { d.pct = d.n ? Math.max(6, Math.round((d.n * 100) / maxD)) : 2; });
+
+      const cnt = await getCountFromServer(collection(this.firestore, 'visits'));
+
+      this.vz = {
+        today: agg(startToday),
+        last7: agg(d7),
+        last30: agg(d30),
+        total: cnt.data().count,
+        sources: srcList,
+        days
+      };
+      this.vzError = '';
+    } catch (e: any) {
+      console.error('Visitors load error', e);
+      this.vzError = 'Could not load visitors: ' + (e && (e.code || e.message) ? (e.code || e.message) : 'unknown error');
+    } finally {
+      this.vzLoading = false;
+      this.cdr.detectChanges();
+    }
+  }
+
   constructor(private firestore: Firestore, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
+    this.startVisitors();
     if (sessionStorage.getItem('admin_session_token') === 'granted_coaching_access_2026') {
       this.isAuthenticated = true;
       setTimeout(() => this.loadData(), 100);

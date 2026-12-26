@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Functions, httpsCallable } from '@angular/fire/functions';
+import { Firestore, collection, addDoc, serverTimestamp } from '@angular/fire/firestore';
 import Swal from 'sweetalert2'
 
 interface Metric {
@@ -535,10 +536,66 @@ openApp(): void {
   constructor(
     private http: HttpClient,
     private route: ActivatedRoute,
-    private functions: Functions
+    private functions: Functions,
+    private firestore: Firestore
   ) {}
 
+  /** Anonymous visit counter: one record per browser session (no name, email or IP). */
+  private async trackVisit(): Promise<void> {
+    try {
+      if (typeof window === 'undefined') return;
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('notrack') === '1') localStorage.setItem('va_skip', '1');
+      if (localStorage.getItem('va_skip') === '1') return;
+      const ua = navigator.userAgent || '';
+      if ((navigator as any).webdriver || /bot|crawl|spider|headless|lighthouse/i.test(ua)) return;
+      if (sessionStorage.getItem('va_sess')) return;
+      sessionStorage.setItem('va_sess', '1');
+
+      let vid = localStorage.getItem('va_vid');
+      const isNew = !vid;
+      if (!vid) {
+        const c: any = window.crypto;
+        vid = (c && c.randomUUID ? c.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2))
+          .replace(/-/g, '').slice(0, 32);
+        localStorage.setItem('va_vid', vid as string);
+      }
+
+      let src = (qs.get('utm_source') || '').toLowerCase().trim();
+      const medium = (qs.get('utm_medium') || '').toLowerCase().trim();
+      if (!src) {
+        if (/instagram/i.test(ua)) {
+          src = 'instagram';
+        } else if (document.referrer) {
+          let h = '';
+          try { h = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch { h = ''; }
+          if (h && h !== window.location.hostname) {
+            if (/instagram/.test(h)) src = 'instagram';
+            else if (/(facebook|fb\.com|fb\.me)/.test(h)) src = 'facebook';
+            else if (/google/.test(h)) src = 'google';
+            else if (/tiktok/.test(h)) src = 'tiktok';
+            else if (/(wa\.me|whatsapp)/.test(h)) src = 'whatsapp';
+            else src = h;
+          }
+        }
+      }
+      if (!src) src = 'direct';
+
+      await addDoc(collection(this.firestore, 'visits'), {
+        ts: serverTimestamp(),
+        vid: vid,
+        src: src.slice(0, 60),
+        medium: medium.slice(0, 40),
+        device: /Mobi|Android|iPhone|iPad/i.test(ua) ? 'mobile' : 'desktop',
+        new_visitor: isNew
+      });
+    } catch (e) {
+      console.warn('visit tracking skipped', e);
+    }
+  }
+
   ngOnInit(): void {
+    this.trackVisit();
         window.addEventListener('message', (e: MessageEvent) => {
       if (e.origin !== window.location.origin) return;
       if (e.data?.type !== 'buy') return;

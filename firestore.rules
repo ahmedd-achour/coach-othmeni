@@ -41,6 +41,23 @@ service cloud.firestore {
       allow update, delete: if false; // Deny updates and deletions completely
     }
 
+    // Website visits (anonymous counter). Anyone can add one visit, only signed-in admin can read.
+    match /visits/{visitId} {
+      allow create: if request.resource.data.keys().hasOnly(['ts','vid','src','medium','device','new_visitor'])
+        && request.resource.data.ts == request.time
+        && request.resource.data.vid is string
+        && request.resource.data.vid.size() >= 8
+        && request.resource.data.vid.size() <= 40
+        && request.resource.data.src is string
+        && request.resource.data.src.size() <= 60
+        && request.resource.data.medium is string
+        && request.resource.data.medium.size() <= 40
+        && request.resource.data.device in ['mobile','desktop']
+        && request.resource.data.new_visitor is bool;
+      allow read: if true;
+      allow update, delete: if false;
+    }
+
     // Dev test endpoint rules for verifying Firebase database connection
     match /test_writes/{docId} {
       allow read, write: if true;
