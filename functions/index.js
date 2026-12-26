@@ -310,3 +310,21 @@ exports.downloadEbook = onRequest(
       .pipe(res);
   }
 );
+
+/* Admin dashboard: applications, protected by a server-side password */
+const ADMIN_PASSWORD = defineSecret('ADMIN_PASSWORD');
+
+exports.getApplications = onCall(
+  { region: REGION, secrets: [ADMIN_PASSWORD], cors: true, maxInstances: 2 },
+  async (request) => {
+    const { createHash, timingSafeEqual } = require('crypto');
+    const hash = (v) => createHash('sha256').update(String(v)).digest();
+    const given = (request.data || {}).password || '';
+    if (!timingSafeEqual(hash(given), hash(ADMIN_PASSWORD.value().trim()))) {
+      await new Promise((r) => setTimeout(r, 2000));
+      throw new HttpsError('permission-denied', 'Wrong password');
+    }
+    const snap = await db.collection(COLLECTIONS.coaching).get();
+    return { applications: snap.docs.map((d) => ({ ...d.data(), id: d.id })) };
+  }
+);

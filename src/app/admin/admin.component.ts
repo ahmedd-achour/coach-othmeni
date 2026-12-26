@@ -1,3 +1,4 @@
+import { from as rxFrom } from 'rxjs';
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -259,7 +260,7 @@ export class AdminComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.startVisitors();
-    if (sessionStorage.getItem('admin_session_token') === 'granted_coaching_access_2026') {
+    if (sessionStorage.getItem('admin_pw')) {
       this.isAuthenticated = true;
       setTimeout(() => this.loadData(), 100);
     }
@@ -299,30 +300,36 @@ async cancelSubscription(applicationId: string) {
     this.loginErrorMessage = '';
   }
 
-  handleAuthSubmit() {
-    const secureEmail = 'admin@othmeni.com';
-    const securePassword = 'coach#1#uae';
-
-    if (this.isLoginMode) {
-      if (this.credentials.email === secureEmail && this.credentials.password === securePassword) {
-        this.isAuthenticated = true;
-        sessionStorage.setItem('admin_session_token', 'granted_coaching_access_2026');
-        this.cdr.detectChanges();
-        setTimeout(() => this.loadData(), 100);
-      } else {
-        this.loginErrorMessage = 'Access Refused. Invalid credentials.';
-      }
-    } else {
+  async handleAuthSubmit() {
+    if (!this.isLoginMode) {
       this.loginErrorMessage = 'Registration closed. Please login with the master credentials.';
       this.isLoginMode = true;
+      return;
     }
+    sessionStorage.setItem('admin_pw', this.credentials.password);
+    try {
+      await this.fetchApplications();
+      this.isAuthenticated = true;
+      this.loginErrorMessage = '';
+      setTimeout(() => this.loadData(), 100);
+    } catch (e) {
+      sessionStorage.removeItem('admin_pw');
+      this.loginErrorMessage = 'Access Refused. Invalid credentials.';
+    }
+    this.cdr.detectChanges();
+  }
+
+  private async fetchApplications(): Promise<any[]> {
+    const call = httpsCallable<{ password: string }, { applications: any[] }>(getFunctions(), 'getApplications');
+    const res = await call({ password: sessionStorage.getItem('admin_pw') || '' });
+    return res.data.applications;
   }
 
   private loadData() {
     const ref = collection(this.firestore, 'coaching_applications');
     const q = query(ref);
 
-    this.dataSubscription = (collectionData(q, { idField: 'id' }) as Observable<any[]>)
+    this.dataSubscription = (rxFrom(this.fetchApplications()) as Observable<any[]>)
       .subscribe({
         next: (rawDocs) => {
           if (!rawDocs || rawDocs.length === 0) {
@@ -520,6 +527,7 @@ async cancelSubscription(applicationId: string) {
   }
 
   handleAdminLogout() {
+    sessionStorage.removeItem('admin_pw');
     this.destroyCharts();
     if (this.dataSubscription) this.dataSubscription.unsubscribe();
     this.isAuthenticated = false;
